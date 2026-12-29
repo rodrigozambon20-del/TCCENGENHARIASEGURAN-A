@@ -299,12 +299,19 @@ body(doc, "O compartilhamento entre distribuidoras e prestadoras de telecomunica
      "conformidades; a regularização cabe ao ocupante, em cronograma de até um ano; e "
      "“toda e qualquer situação emergencial ou que envolva risco de acidente deve ser "
      "priorizada e regularizada imediatamente” pelo ocupante, independentemente de "
-     "notificação (ANEEL; Anatel, 2014, art. 4º, § 7º). A ANEEL detalha os procedimentos "
-     "e permite que a distribuidora retire, sem autorização prévia, os cabos de ocupação "
-     "clandestina e os que envolvam risco de acidente (ANEEL, 2017; ANEEL, 2022).")
-body(doc, "A Lei nº 15.570, de 4 de dezembro de 2026, com vigência em junho de 2027, elevou "
-     "a ocupação sem contrato a infração grave na legislação de telecomunicações, abriu "
-     "prazo para a regularização dos ocupantes e mandou a ANEEL e a Anatel fixarem a "
+     "notificação (ANEEL; Anatel, 2014, art. 4º, § 7º). A REN ANEEL nº 797/2017 passou a "
+     "permitir que a distribuidora retire, sem autorização da comissão de resolução de "
+     "conflitos, os cabos de ocupação clandestina e os que envolvam risco de acidente, "
+     "cobrando do ocupante os custos da retirada (ANEEL, 2017, art. 4º, §§ 7º e 8º); os "
+     "procedimentos de compartilhamento da ANEEL estão hoje na REN nº 1.044/2022 (ANEEL, "
+     "2022). Em dezembro de 2025, a ANEEL aprovou a proposta de uma nova resolução conjunta, "
+     "que substitui a de 2014, cria a figura da exploradora de infraestrutura e um plano de "
+     "regularização de postes prioritários, e que depende ainda de aprovação da Anatel "
+     "(ANEEL, 2025).")
+body(doc, "A Lei nº 15.570, de 4 de dezembro de 2026, publicada em 7 de dezembro e com "
+     "vigência 180 dias depois, em junho de 2027, tornou a ocupação de postes sem contrato "
+     "infração grave da Lei Geral de Telecomunicações (art. 180-A), deu prazo de até cinco "
+     "anos, prorrogável uma vez, para a regularização das ocupações clandestinas e mandou a ANEEL e a Anatel fixarem a "
      "metodologia do preço máximo do ponto (Brasil, 2026a). A lei reforça os instrumentos "
      "contra a ocupação clandestina, mas não altera as distâncias de segurança, que "
      "continuam nas normas técnicas.")
@@ -322,10 +329,11 @@ body(doc, "A ABNT NBR 15214 estabelece as condições técnicas do compartilhame
      "2024). Os projetos de ocupação aprovados pela distribuidora estudada adotam, com base "
      "nela, os afastamentos mínimos entre o cabo de telecomunicações e a rede elétrica "
      "mostrados no Quadro " + str(prox("Quadro")) + ", verificados na condição de flecha "
-     "máxima, a 50 °C, quando o cabo está mais baixo. A faixa de telecomunicações tem "
-     "500 mm, com 100 mm entre ocupantes. A Figura " + str(prox("Figura")) + " resume essa "
-     "disposição. " + P + ": conferir na edição de 2024 da NBR 15214 se os afastamentos e "
-     "as alturas do Quadro " + str(prox("Quadro")) + " mudaram.]")
+     "máxima, a 50 °C, quando o cabo está mais baixo, e as alturas mínimas do cabo ao "
+     "solo no meio do vão. A faixa de telecomunicações tem 500 mm, com 100 mm entre "
+     "ocupantes. A Figura " + str(prox("Figura")) + " resume essa disposição. Como o "
+     "contrato-modelo da distribuidora remete à edição de 2005 da norma, os valores dessa "
+     "edição são os exigíveis dos ocupantes e foram adotados no levantamento.")
 tabela(doc, "Quadro", "Requisitos de afastamento e altura usados no levantamento",
        ["Requisito", "Valor", "Base"],
        [["Afastamento telecom–MT (1 kV < U ≤ 15 kV)", "1,5 m",
@@ -333,15 +341,18 @@ tabela(doc, "Quadro", "Requisitos de afastamento e altura usados no levantamento
         ["Afastamento telecom–BT", "0,6 m", "NBR 15214; projetos aprovados"],
         ["Zona controlada da NR-10 (10 a 15 kV)", "1,38 m", "NR-10, Anexo II"],
         ["Zona de risco da NR-10 (10 a 15 kV)", "0,38 m", "NR-10, Anexo II"],
-        ["Altura mínima no vão sobre via com tráfego de veículos", P + ": conferir]",
-         "NBR 15214 (valor provisório do estudo: 5,0 m)"],
-        ["Altura mínima no vão em área rural", P + ": conferir]",
-         "NBR 15214 (valor provisório: 4,5 m)"],
-        ["Altura mínima sobre calçada", P + ": conferir]",
-         "NBR 15214 (valor provisório: 3,0 m)"],
+        ["Altura ao solo sobre ruas e avenidas", "5,0 m", "NBR 15214 (flecha máxima, 50 °C)"],
+        ["Altura sobre entradas de prédios e locais de uso restrito a veículos", "4,5 m",
+         "NBR 15214"],
+        ["Altura sobre ruas e vias exclusivas de pedestres", "3,0 m", "NBR 15214"],
+        ["Altura em área rural acessível a veículos e travessia de estrada particular",
+         "4,5 m", "NBR 15214"],
+        ["Altura em área rural com trânsito de máquinas agrícolas", "6,0 m", "NBR 15214"],
+        ["Altura sobre rodovias, ferrovias e vias navegáveis", "Órgão competente",
+         "NBR 15214"],
         ["Cabo ao alcance do público", "< 2,5 m", "Critério do estudo"]],
-       "Elaborado pelo autor com base em ABNT (2005), Brasil (2004) e documentos internos da "
-       "distribuidora.", widths=[7.0, 3.0, 6.0])
+       "Elaborado pelo autor com base em ABNT (2005), Brasil (2004) e nos projetos de "
+       "ocupação aprovados pela distribuidora.", widths=[7.0, 3.0, 6.0])
 Q_REQ = COUNTERS["Quadro"]
 foto_arquivo(doc, "Disposição das redes no poste compartilhado, com os afastamentos mínimos e "
              "as zonas da NR-10 para a rede de 11,9 kV", "tcc_figuras/esquema_poste.png", 12.5,
@@ -754,7 +765,12 @@ for r in [
     "AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (Brasil). **Resolução Normativa nº 1.044, de 27 "
     "de setembro de 2022**. Estabelece os procedimentos para o compartilhamento de "
     "infraestrutura de concessionárias e permissionárias de energia elétrica. Brasília, DF: "
-    "ANEEL, 2022. [PREENCHER: conferir a ementa no site da ANEEL]",
+    "ANEEL, 2022.",
+    "AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (Brasil). **Proposta de resolução conjunta sobre "
+    "compartilhamento de postes é aprovada pela ANEEL e segue para decisão da Anatel**. "
+    "Brasília, DF: ANEEL, 2 dez. 2025. Disponível em: https://www.gov.br/aneel/pt-br/"
+    "assuntos/noticias/2025/proposta-de-resolucao-conjunta-sobre-compartilhamento-de-"
+    "postes-e-aprovada-pela-aneel-e-segue-para-decisao-da-anatel. Acesso em: 29 dez. 2026.",
     "AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (Brasil). **Segurança do trabalho e das "
     "instalações**. Brasília, DF: ANEEL, 2026. Conjunto de dados. Disponível em: "
     "https://dadosabertos.aneel.gov.br/dataset/seguranca-do-trabalho-e-das-instalacoes. "
@@ -774,10 +790,8 @@ for r in [
     "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 15214**: rede de distribuição de "
     "energia elétrica: compartilhamento de infraestrutura com redes de telecomunicações. "
     "Rio de Janeiro: ABNT, 2024.",
-    "BRASIL. Lei nº 15.570, de 4 de dezembro de 2026. Dispõe sobre o compartilhamento de "
-    "postes entre distribuidoras de energia elétrica e prestadoras de serviços de "
-    "telecomunicações. **Diário Oficial da União**: seção 1, Brasília, DF, 7 dez. 2026. "
-    "[PREENCHER: conferir a ementa oficial]",
+    "BRASIL. Lei nº 15.570, de 4 de dezembro de 2026. **Diário Oficial da União**: "
+    "seção 1, Brasília, DF, 7 dez. 2026.",
     "BRASIL. Ministério do Trabalho e Emprego. **NR-1**: disposições gerais e "
     "gerenciamento de riscos ocupacionais. Redação dada pela Portaria MTE nº 1.419, de 27 "
     "de agosto de 2024. Brasília, DF: MTE, 2024.",

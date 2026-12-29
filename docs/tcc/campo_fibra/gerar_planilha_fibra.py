@@ -6,10 +6,9 @@ por cabos de telecomunicações.
 As colunas seguem a ficha por poste do documento "TCC SST: ocupação de postes
 por cabos de telecom" (Claude Docs, 29/12/2026), na mesma ordem do cabeçalho
 CSV de lá, e depois vêm as verificações calculadas. Os limites ficam na aba
-Referencia e são editáveis: valores iniciais da Cemig ND-6.6 (12/2024), da
-NR-10 (Anexo II, faixa de 10 a 15 kV — rede de 11,9 kV) e critérios do próprio estudo. Os valores de
-altura e afastamento são PROVISÓRIOS (Cemig) até a leitura da norma da CERPRO
-ou da NBR 15214:2024.
+Referencia e são editáveis: NBR 15214 (edição de 2005, exigida no contrato-modelo
+e reproduzida nos memoriais aprovados), NR-10 (Anexo II, faixa de 10 a 15 kV — rede
+de 11,9 kV) e critérios do próprio estudo.
 
 Uso:  python3 gerar_planilha_fibra.py      Requer: pip install openpyxl
 """
@@ -88,11 +87,11 @@ for c, w in zip("ABC", (52, 12, 70)):
 REF = [
     ("Parâmetro", "Valor", "Fonte / observação"),
     ("Altura mínima do cabo no vão — urbano, sobre rua (m)", 5.0,
-     "PROVISÓRIO (Cemig ND-6.6) — trocar pelo valor da norma da CERPRO ou da NBR 15214:2024"),
+     "NBR 15214 — ruas e avenidas, flecha máxima a 50 °C (memoriais aprovados pela CERPRO)"),
     ("Altura mínima do cabo no vão — rural, tráfego (m)", 4.5,
-     "PROVISÓRIO (Cemig ND-6.6) — idem"),
+     "NBR 15214 — rural acessível a veículos / travessia de estrada particular (6,0 m onde há máquinas agrícolas)"),
     ("Altura mínima sobre calçada / via de pedestres (m)", 3.0,
-     "PROVISÓRIO — conferir na NBR 15214:2024 / norma da CERPRO"),
+     "NBR 15214 — ruas e vias exclusivas de pedestres"),
     ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5,
      "NBR 15214 (exigida no contrato-modelo de compartilhamento da CERPRO); mesmo valor dos "
      "memoriais de ocupantes aprovados pela CERPRO: 1.500 mm para 1 kV < U ≤ 15 kV"),

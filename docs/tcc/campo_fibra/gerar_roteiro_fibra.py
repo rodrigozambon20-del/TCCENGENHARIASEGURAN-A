@@ -267,17 +267,18 @@ table(["Fonte", "Situação", "Uso no estudo"],
       [["Contrato-modelo de compartilhamento da CERPRO (2021)", "Não há norma própria: o contrato exige a NBR 15214, "
         "plaqueta de identificação, adequação em 30 dias e em 24 h quando houver risco ao sistema",
         "Critérios de conformidade e prazos para a discussão"],
-       ["ABNT NBR 15214", "Distâncias telecom–MT 1,5 m e telecom–BT 0,6 m (iguais às dos memoriais "
-        "aprovados pela CERPRO); conferir a edição 2024 na coleção ABNT da faculdade",
+       ["ABNT NBR 15214", "Telecom–MT 1,5 m; telecom–BT 0,6 m; altura ao solo (flecha máx. 50 °C): ruas 5,0 m, "
+        "entradas de prédios 4,5 m, vias de pedestres 3,0 m, rural com veículos 4,5 m, rural com "
+        "máquinas agrícolas 6,0 m (edição 2005, exigida no contrato; iguais aos memoriais aprovados)",
         "Base das medições de afastamento e altura"],
        ["Res. Conjunta ANEEL/Anatel nº 4/2014 e REN ANEEL nº 1.044/2022", "Vigentes",
         "1 ponto por prestadora por poste; identificação; risco corrigido de imediato; ocupação clandestina"],
        ["Lei nº 15.570/2026", "Vigência em junho/2027", "Marco que vem aí"],
        ["Cemig ND-6.6 / CPFL GED 0270", "Normas de outras distribuidoras",
-        "Só comparação; alturas do vão ainda provisórias até conferir a NBR 15214:2024"]],
+        "Só comparação"]],
       [5.2, 6.2, 6.0])
 p("Na planilha (aba Referencia): 1,5 m telecom–MT e 0,6 m telecom–BT (NBR 15214) e 1,38 m (NR-10) "
-  "são definitivos; 5,0 m (rua), 4,5 m (rural) e 3,0 m (calçada) ainda provisórios.",
+  "e as alturas 5,0 m (rua), 4,5 m (rural) e 3,0 m (pedestres) vêm da NBR 15214.",
   italic=True, size=9)
 
 doc.add_heading("1.4  Agenda", level=2)

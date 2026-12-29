@@ -32,8 +32,10 @@ Os memoriais técnicos de ocupantes aprovados pela organização (2022) usam:
 
 Faixa de ocupação de 500 mm no poste e 100 mm entre ocupantes. Esses valores
 passam a ser os **definitivos** da planilha (telecom–MT 1,5 m; telecom–BT
-0,6 m). As alturas mínimas do cabo no vão (5,0 m / 4,5 m / 3,0 m) continuam
-provisórias até a conferência da NBR 15214:2024.
+0,6 m). Alturas mínimas do cabo ao solo (NBR 15214, flecha máxima a 50 °C,
+conforme memorial aprovado de um ocupante): ruas e avenidas 5,0 m; entradas de
+prédios 4,5 m; vias de pedestres 3,0 m; rural com veículos 4,5 m; rural com
+máquinas agrícolas 6,0 m; rodovias e ferrovias conforme o órgão competente.
 
 ## 2. Pontos de fixação contratados (planilha interna, ref. 2021–2022)
 
