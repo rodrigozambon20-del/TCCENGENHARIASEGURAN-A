@@ -541,9 +541,12 @@ body(doc, "Do lado da segurança, Gusmão (2023), em trabalho de conclusão de c
      "NR-10 e incluiu o compartilhamento de postes com redes de telecomunicações entre os "
      "cenários de exposição. O estudo da carga física no uso de escada extensível por "
      "trabalhadores dos dois setores (Pavel et al., 2015) foi discutido na seção "
-     "2.5. Em artigo sobre a chamada guerra dos postes, Santos et al. (2026) analisaram a desordem e a sobrecarga do "
-     "cabeamento aéreo urbano e concluíram que o problema exige normatização técnica, "
-     "fiscalização contínua e inspeção sistemática da rede.")
+     "2.5. Mendonça et al. (2026) analisaram a chamada guerra dos postes por inspeção "
+     "visual apoiada por drones e registros de falhas, em contexto urbano denso: "
+     "encontraram cabos sobrepostos, sem identificação padronizada, com fixações "
+     "inadequadas e postes desgastados, e concluíram que o problema exige normatização "
+     "técnica, fiscalização contínua e inspeção sistemática da rede. O estudo é "
+     "qualitativo e não mede afastamentos nem alturas.")
 body(doc, "Há também documentos técnicos de distribuidoras que transferem às ocupantes "
      "exigências de segurança. As diretrizes da Amazonas Energia (2025) estabelecem regras "
      "básicas de segurança do trabalho para as empresas de telecomunicações que atuam em "
@@ -944,6 +947,9 @@ for r in [
     "MARTINS, B. A.; KUBOTA, L. C.; BARROS, L. A. M.; ROSA, M. B. **Avaliação dos "
     "conflitos do compartilhamento de postes entre os setores de distribuição de energia e "
     "telecomunicações**. Rio de Janeiro: Ipea, 2022. (Texto para Discussão, n. 2752).",
+    "MENDONÇA, M. et al. A guerra dos postes: o caos do cabeamento aéreo no Brasil. In: "
+    "" + P + ": organizador(es) e título do livro]. Ponta Grossa: Atena, 2026. cap. 1. "
+    "DOI: 10.22533/at.ed.823112628011.",
     "MINAS GERAIS. Tribunal de Justiça. **Acidente com fios de internet soltos gera "
     "indenização**. Belo Horizonte: TJMG, nov. 2025. Disponível em: "
     "https://www.tjmg.jus.br/portal-tjmg/noticias/acidente-com-fios-de-internet-soltos-"
@@ -959,10 +965,6 @@ for r in [
     "telecomunicações. In: SEMINÁRIO CIENTÍFICO DA FACIG, 1., 2015, Manhuaçu. **Anais** "
     "[...]. Manhuaçu: FACIG, 2015. Disponível em: https://pensaracademico.unifacig.edu.br/"
     "index.php/semiariocientifico/article/download/246/220/964. Acesso em: 29 dez. 2026.",
-    "SANTOS, E. A. F.; GONGORA, V. L.; BUZZACCHERO, L. F. S.; PASCHOALINO, C. A. A "
-    "guerra dos postes: o caos do cabeamento aéreo no Brasil. In: " + P + ": título do livro, "
-    "conferir na página do DOI]. Ponta Grossa: Atena, 2026. DOI: "
-    "10.22533/at.ed.823112628011.",
     "SOUZA, S. F.; CARVALHO, F. M.; ARAÚJO, T. M.; PORTO, L. A. Fatores psicossociais do "
     "trabalho e transtornos mentais comuns em eletricitários. **Revista de Saúde "
     "Pública**, São Paulo, v. 44, n. 4, p. 710-717, 2010.",
