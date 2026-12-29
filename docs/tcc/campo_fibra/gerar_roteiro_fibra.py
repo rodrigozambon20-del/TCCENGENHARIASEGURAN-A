@@ -249,7 +249,7 @@ bullets([
 doc.add_heading("1.3  Base normativa (o que vale na rede da CERPRO)", level=2)
 p("**Segurança do trabalho — Normas Regulamentadoras (valem para todos):**", size=9.5)
 table(["Norma", "O que exige", "Onde entra no estudo"],
-      [["NR-10 (2004, vigente até 31/05/2027)", "Zona de risco 0,38 m e zona controlada 1,38 m em 13,8 kV (Anexo II); "
+      [["NR-10 (2004, vigente até 31/05/2027)", "Zona de risco 0,38 m e zona controlada 1,38 m na faixa de 10 a 15 kV, que inclui a rede de 11,9 kV (Anexo II); "
         "zona controlada só para trabalhador autorizado; não eletricista na zona livre com instrução (10.8.9)",
         "Afastamento telecom–MT comparado com 1,38 m; risco do instalador de telecom"],
        ["Nova NR-10 (Portaria MTE 737/2026, vigência 01/06/2027)", "Trabalho em proximidade com compartilhamento "
@@ -297,7 +297,7 @@ for s in [
     "Dê o código (U1-007…), anote data/hora e o ponto de GPS do celular; "
     "anote o número operativo e a detentora (plaqueta do poste).",
     "Identifique o **poste** (material, equipamento: transformador, chave, "
-    "religador, para-raios; esquina/derivação) e a **rede** (MT 13,8 kV nua "
+    "religador, para-raios; esquina/derivação) e a **rede** (MT 11,9 kV nua "
     "ou compacta; BT multiplexada, nua ou ausente).",
     "**Conte:** cabos de telecom, pontos de fixação, cabos com plaqueta "
     "legível (e quais ocupantes), cabos sem identificação, cabos "

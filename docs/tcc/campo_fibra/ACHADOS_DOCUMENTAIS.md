@@ -27,7 +27,7 @@ Os memoriais técnicos de ocupantes aprovados pela organização (2022) usam:
 | Tensão da rede de energia | Distância mínima ao cabo de telecom |
 |---|---|
 | U ≤ 1 kV (BT) | 600 mm |
-| 1 kV < U ≤ 15 kV (MT, 13,8 kV) | 1.500 mm |
+| 1 kV < U ≤ 15 kV (MT da rede: 11,9 kV) | 1.500 mm |
 | 15 kV < U ≤ 35 kV | 1.800 mm |
 
 Faixa de ocupação de 500 mm no poste e 100 mm entre ocupantes. Esses valores
@@ -108,9 +108,11 @@ Tratar como oportunidade de melhoria, sem identificar a organização.
 
 - [ ] Confirmar os pontos contratados atuais por ocupante e por área.
 - [ ] Conferir a NBR 15214:2024 (alturas do cabo no vão e sobre calçada).
-- [ ] Verificar a data da representação ao MP: o arquivo está datado de
-      15/04/2025, mas o texto cita o curto-circuito "da semana passada"
-      (agosto/2025).
+- [x] Data da representação ao MP: o arquivo diz 15/04/2025, mas é o ofício
+      nº 23/2025, anterior ao nº 24/2025 (ao município, 26/08/2025); no TCC usamos
+      26/08/2025. Rede de 11,9 kV. Cabo identificado (operadora A). Travessia
+      regularizada pela operadora depois do corte feito pela distribuidora em
+      30/09/2025, 18h. Procedimento interno prevê bloqueio do religamento.
 - [ ] Decidir quais fotos do caso entram no TCC e no pôster (ocultar logotipos,
       placas, rostos e a identificação da unidade industrial).
 - [ ] Autorização formal da diretoria para uso dos documentos (anonimizados).

@@ -7,7 +7,7 @@ As colunas seguem a ficha por poste do documento "TCC SST: ocupação de postes
 por cabos de telecom" (Claude Docs, 29/12/2026), na mesma ordem do cabeçalho
 CSV de lá, e depois vêm as verificações calculadas. Os limites ficam na aba
 Referencia e são editáveis: valores iniciais da Cemig ND-6.6 (12/2024), da
-NR-10 (Anexo II, 13,8 kV) e critérios do próprio estudo. Os valores de
+NR-10 (Anexo II, faixa de 10 a 15 kV — rede de 11,9 kV) e critérios do próprio estudo. Os valores de
 altura e afastamento são PROVISÓRIOS (Cemig) até a leitura da norma da CERPRO
 ou da NBR 15214:2024.
 
@@ -96,7 +96,7 @@ REF = [
     ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5,
      "NBR 15214 (exigida no contrato-modelo de compartilhamento da CERPRO); mesmo valor dos "
      "memoriais de ocupantes aprovados pela CERPRO: 1.500 mm para 1 kV < U ≤ 15 kV"),
-    ("Raio da zona controlada da NR-10 em 13,8 kV (m)", 1.38,
+    ("Raio da zona controlada da NR-10, rede de 11,9 kV (m)", 1.38,
      "NR-10, Anexo II (Rc); zona de risco Rr = 0,38 m — norma regulamentadora, valor definitivo"),
     ("Afastamento mínimo telecom → BT (m)", 0.6,
      "NBR 15214 / memoriais aprovados pela CERPRO: 600 mm para U ≤ 1 kV"),

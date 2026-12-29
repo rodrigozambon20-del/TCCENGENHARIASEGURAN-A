@@ -54,24 +54,26 @@ h2(doc, "4.1 ESTUDO DE CASO: CRUZAMENTO IRREGULAR DE CABO DE TELECOMUNICAÇÕES 
 h3(doc, "4.1.1 Caracterização do local e da instalação")
 body(doc, "O caso ocorreu em uma via de acesso a uma unidade industrial de grande porte, "
      "em área periurbana atendida por um alimentador trifásico de média tensão "
-     "([PREENCHER: confirmar 13,8 kV]) da distribuidora estudada. A via concentra o "
+     "de 11,9 kV da distribuidora estudada, implantado em 2004. A via concentra o "
      "tráfego de pedestres, veículos leves e caminhões pesados que se dirigem à unidade "
      "industrial e ao distrito industrial do município, e conta com ponto de ônibus junto "
      "aos postes.")
-body(doc, "Em agosto de 2025, uma operadora de telecomunicações de grande porte, aqui "
-     "denominada operadora A, implantou postes próprios na área pública e lançou um cabo "
-     "óptico sustentado por cordoalha de aço que cruza a via e passa **por baixo da rede "
-     "de média tensão**, sem projeto aprovado, sem responsável técnico, sem autorização "
-     "do município e sem comunicação à distribuidora. Os postes da operadora foram "
-     "fincados lado a lado com os postes da rede elétrica (Figura 1), e o cruzamento dos "
-     "cabos ocorre no vão sobre a via (Figuras 2 e 3).")
+body(doc, "Uma operadora de telecomunicações de grande porte, aqui denominada operadora "
+     "A, mantém no local postes próprios, identificados com data de 2012 e fincados lado a "
+     "lado com os postes da rede elétrica (Figura 1). Em 2025, a partir dessa estrutura "
+     "própria, a operadora lançou um cabo óptico sustentado por cordoalha de aço que cruza "
+     "a via e passa **por baixo da rede de média tensão**, sem projeto aprovado, sem "
+     "responsável técnico, sem autorização do município e sem comunicação à "
+     "distribuidora (Figuras 2 e 3). A operadora A tem contrato de compartilhamento com "
+     "a distribuidora para outros trechos, mas essa travessia não usou postes da "
+     "distribuidora e ficou, portanto, fora do contrato.")
 foto("Postes da operadora A implantados ao lado do poste da rede de distribuição",
      "fig_postes_lado_a_lado.jpg", 4.2, "Acervo da distribuidora estudada (22/08/2025).")
 foto("Cruzamento do cabo com cordoalha da operadora A sob a rede de média tensão, "
      "sobre a via de acesso", "fig_cruzamento_via.jpg", 6.5,
      "Acervo da distribuidora estudada (30/09/2025).")
-foto("Vista do cruzamento a partir do poste da rede, com a via de acesso e o ponto de "
-     "ônibus ao fundo", "fig_cruzamento_detalhe.jpg", 14,
+foto("Vista do local do cruzamento a partir do poste da rede, com a via de acesso e o "
+     "ponto de ônibus ao fundo", "fig_cruzamento_detalhe.jpg", 14,
      "Acervo da distribuidora estudada (09/10/2025); pessoa ao fundo desfocada pelo autor.")
 
 # -------------------------------------------------------------------------
@@ -86,32 +88,44 @@ tabela(doc, "Quadro", "Cronologia do caso",
         ["22/08/2025", "Registro fotográfico dos postes da operadora A", "Fotografias"],
         ["26/08/2025", "Relatório técnico da distribuidora documenta o risco e recomenda "
          "a retirada imediata", "Relatório técnico"],
-        ["[PREENCHER: data]", "Notificações extrajudiciais à operadora A e ao município; "
-         "representação ao Ministério Público", "Notificações; ofício"],
+        ["26/08/2025", "Notificação extrajudicial à operadora A; ofício ao município; "
+         "representação ao Ministério Público*", "Notificação; ofícios"],
         ["04/09/2025", "Notícia de fato distribuída à Promotoria; instaurado procedimento "
          "preparatório de inquérito civil", "Portaria do Ministério Público"],
         ["05/09/2025, 17h49", "2º desligamento", "Sistema de supervisão"],
         ["29/09/2025, 15h31", "3º desligamento", "Sistema de supervisão"],
-        ["30/09/2025, 14h44 e 17h47", "4º e 5º desligamentos; cabo e cordoalha "
-         "recolhidos no local (Figura 4)", "Sistema de supervisão; fotografias"],
-        ["[PREENCHER: data]", "[PREENCHER: situação final — retirada, regularização ou "
-         "nova instalação da operadora A]", "[PREENCHER]"]],
-       "Elaborado pelo autor com base em documentos da distribuidora estudada.",
+        ["30/09/2025, 14h44 e 17h47", "4º e 5º desligamentos", "Sistema de supervisão"],
+        ["30/09/2025, 18h", "A distribuidora corta o cabo da operadora A; cabo e "
+         "cordoalha recolhidos (Figura 4)", "Registro interno; fotografias"],
+        ["Após 30/09/2025", "A operadora A regulariza a travessia", "Informação da "
+         "distribuidora"],
+        ["27/04/2026", "Distribuidora responde ao Ministério Público com histórico, "
+         "registros e unidades afetadas", "Ofício"]],
+       "Elaborado pelo autor com base em documentos da distribuidora estudada. "
+       "* O ofício de representação tem numeração imediatamente anterior à do ofício "
+       "enviado ao município em 26/08/2025.",
        widths=[3.4, 8.6, 4.0])
 body(doc, "Entre o primeiro e o último desligamento passaram-se **40 dias**. A regulação "
      "do compartilhamento determina que situações que ofereçam risco sejam corrigidas de "
      "imediato (ANEEL; ANATEL, 2014), e o contrato-modelo de compartilhamento da "
      "distribuidora fixa o prazo de 24 horas após a notificação quando a ocupação "
      "apresenta risco ao sistema elétrico. Nenhum dos dois prazos foi cumprido. Como a "
-     "operadora A não tinha contrato com a distribuidora, tampouco havia instrumento "
-     "contratual para exigir a correção, o que levou o caso às vias administrativa "
-     "municipal e judicial.")
+     "travessia foi feita em estrutura própria da operadora, e não nos postes da "
+     "distribuidora, a cláusula contratual não se aplicava diretamente, o que levou o caso "
+     "às vias administrativa municipal e judicial. O risco só cessou quando a própria "
+     "distribuidora cortou o cabo, após o quinto desligamento. A operadora A regularizou "
+     "depois a travessia; na prática da distribuidora, porém, a regularização nem sempre "
+     "ocorre, o que o levantamento de campo (seção 4.2) permite examinar no restante da "
+     "rede.")
 
 # -------------------------------------------------------------------------
 h3(doc, "4.1.3 Registros da proteção")
 body(doc, "A Tabela 1 reúne os cinco desligamentos registrados pelo sistema de supervisão "
      "no religador do alimentador. Em todos, atuou a proteção de sobrecorrente de neutro "
-     "(função 50/51N), e o religador fechou automaticamente cerca de 2 segundos depois.")
+     "(função 50/51N), e o religador fechou automaticamente cerca de 2 segundos depois. "
+     "Cada evento interrompeu 24 unidades consumidoras, entre elas a unidade industrial, "
+     "instalações do serviço municipal de água e esgoto e prédios públicos — o impacto do "
+     "cruzamento irregular vai além da segurança, alcançando serviços essenciais.")
 tabela(doc, "Tabela", "Desligamentos do religador do alimentador associados ao cruzamento "
        "irregular (2025)",
        ["Data e hora", "Duração (s)", "Fase A (A)", "Fase B (A)", "Fase C (A)",
@@ -151,28 +165,33 @@ body(doc, "O religamento automático é um recurso de continuidade do fornecimen
 # -------------------------------------------------------------------------
 h3(doc, "4.1.4 Não conformidades")
 body(doc, "O Quadro 2 compara a instalação com os requisitos aplicáveis. A distância "
-     "mínima de 1,50 m entre o cabo de telecomunicações e a rede de 13,8 kV, exigida "
+     "mínima de 1,50 m entre o cabo de telecomunicações e a rede de 11,9 kV, exigida "
      "pela norma de compartilhamento (ABNT, 2005) e adotada nos projetos de ocupantes "
      "aprovados pela distribuidora, foi reduzida a zero nos momentos de contato.")
 tabela(doc, "Quadro", "Requisitos aplicáveis e situação encontrada",
        ["Requisito", "Fonte", "Situação encontrada"],
-       [["Ocupação do poste ou da faixa somente com contrato e projeto aprovado",
-         "Res. Conjunta ANEEL/Anatel nº 4/2014; REN ANEEL nº 1.044/2022",
-         "Sem contrato, sem projeto e sem comunicação à distribuidora"],
+       [["Instalação junto à rede somente com projeto aprovado e anuência da distribuidora",
+         "Res. Conjunta ANEEL/Anatel nº 4/2014; REN ANEEL nº 1.044/2022; contrato",
+         "Travessia em estrutura própria, fora do contrato, sem projeto e sem comunicação"],
         ["Distância mínima de 1,50 m entre o cabo de telecomunicações e a rede de 1 a 15 kV, "
          "na flecha máxima", "ABNT NBR 15214", "Contato com a fase C (distância nula) em "
          "5 ocasiões"],
-        ["Pessoa não autorizada fora da zona controlada (raio de 1,38 m em 13,8 kV)",
+        ["Pessoa não autorizada fora da zona controlada (raio de 1,38 m na faixa de 10 a "
+         "15 kV, que inclui 11,9 kV)",
          "NR-10, item 10.8 e Anexo II", "Cabo instalado a ponto de tocar a fase, isto é, "
          "dentro da zona de risco (0,38 m), por equipe não autorizada pela distribuidora"],
         ["Correção imediata de situação de risco; 24 h após notificação",
          "Res. Conjunta nº 4/2014; contrato-modelo da distribuidora",
          "Risco mantido por pelo menos 40 dias"],
         ["Autorização do município para uso do espaço público", "Legislação municipal",
-         "Postes implantados sem autorização"],
+         "Travessia sobre via pública sem autorização"],
         ["Identificação do ocupante", "Res. Conjunta nº 4/2014; ABNT NBR 15214",
-         "[PREENCHER: havia plaqueta de identificação?]"]],
+         "Atendido: cabo identificado com o nome da operadora A"]],
        "Elaborado pelo autor.", widths=[6.0, 4.6, 5.4])
+body(doc, "O único requisito atendido foi a identificação: o cabo trazia o nome da "
+     "operadora A. O fato mostra que a identificação, embora necessária para "
+     "responsabilizar o ocupante, não garante uma instalação segura — o que torna "
+     "insuficiente uma fiscalização limitada a contar plaquetas.")
 
 # -------------------------------------------------------------------------
 h3(doc, "4.1.5 Exposição ao risco")
@@ -195,13 +214,15 @@ body(doc, "Com I_N entre 150 e 199 A e uma resistência de apenas 10 Ω — valo
      "tráfego de caminhões pode ser enganchado e arrastado, derrubando postes.")
 body(doc, "**Eletricista da distribuidora.** A equipe que atende a ocorrência encontra "
      "uma situação anormal: um condutor estranho à rede, em contato intermitente com a "
-     "fase, e um religador que reenergiza o circuito automaticamente. A NR-10 exige que o "
+     "fase, e um religador que reenergiza o circuito automaticamente. Foi essa equipe que, "
+     "em 30/09/2025, cortou e recolheu o cabo da operadora A. A NR-10 exige que o "
      "trabalho seja feito com o circuito desenergizado ou, se energizado, com "
-     "procedimento específico, e que se impeça a reenergização (BRASIL, 2004). No caso, "
-     "isso significa bloquear o religamento automático antes de qualquer aproximação — "
-     "medida que [PREENCHER: confirmar se consta nos procedimentos da distribuidora].")
+     "procedimento específico, e que se impeça a reenergização (BRASIL, 2004). O "
+     "procedimento da distribuidora prevê o bloqueio do religamento automático antes da "
+     "intervenção, o que reduz a probabilidade do acidente, mas não elimina o perigo: o "
+     "condutor de terceiro continua presente e fora do controle da distribuidora.")
 body(doc, "**Instalador de telecomunicações.** A equipe da operadora A lançou um cabo "
-     "metálico sob uma rede de 13,8 kV, dentro da zona de risco, sem projeto e sem "
+     "metálico sob uma rede de 11,9 kV, dentro da zona de risco, sem projeto e sem "
      "articulação com a distribuidora. A nova NR-10, com vigência a partir de junho de "
      "2027, passa a exigir que o trabalho em proximidade no compartilhamento de "
      "infraestrutura seja feito apenas por trabalhadores autorizados, com análise de "
@@ -219,8 +240,8 @@ tabela(doc, "Quadro", "Classificação do risco do caso pela matriz do PGR da di
        [["População na via", "Choque por contato com estrutura energizada; queda de cabo",
          "4 — mortal", "4 — controle deficiente (só a proteção da rede)", "Substancial"],
         ["Eletricista da distribuidora", "Choque durante o atendimento; religamento "
-         "automático", "4 — mortal", "3 — controle com deficiências (sem procedimento "
-         "para condutor de terceiro)", "Substancial"],
+         "automático", "4 — mortal", "2 — controle em conformidade legal (procedimento com "
+         "bloqueio do religamento)", "Moderado"],
         ["Instalador de telecomunicações", "Choque por aproximação da MT", "4 — mortal",
          "5 — controle inexistente", "Intolerável"]],
        "Elaborado pelo autor com a matriz de risco do PGR da distribuidora estudada.",
@@ -246,8 +267,10 @@ alineas(doc, [
     "**proteção coletiva e engenharia**: uso de cordoalha dielétrica nas travessias sob "
     "a rede, solução já prevista nos projetos de outros ocupantes aprovados pela "
     "distribuidora; aterramento e seccionamento de cordoalhas metálicas próximas da rede",
-    "**medidas administrativas**: bloqueio do religamento automático sempre que houver "
-    "suspeita de contato persistente ou equipe no local; inspeção periódica das "
+    "**medidas administrativas**: manter o bloqueio do religamento automático previsto "
+    "no procedimento e estendê-lo a qualquer suspeita de contato persistente; análise da "
+    "sequência de desligamentos pelo sistema de supervisão para identificar faltas "
+    "repetitivas na mesma fase; inspeção periódica das "
     "travessias; canal de comunicação com o município para obras na faixa pública; "
     "inclusão, no PGR, do perigo de trabalho em poste compartilhado e reclassificação do "
     "choque elétrico e da queda de altura",
@@ -259,10 +282,12 @@ body(doc, "O caso demonstra, com registros objetivos da proteção da rede, que 
      "ocupação irregular por cabo de telecomunicações não é apenas um problema de "
      "ordenamento urbano ou de receita da distribuidora: ela criou, durante 40 dias, uma "
      "condição de choque elétrico para a população e para os trabalhadores das duas "
-     "empresas, em uma via de tráfego intenso. Também evidencia três lacunas: a "
-     "ausência de instrumento contratual para exigir a correção de quem ocupa sem "
-     "contrato; a dependência do religamento automático, inadequado para contatos "
-     "persistentes; e um inventário de riscos que não reconhece o perigo. O levantamento "
+     "empresas, em uma via de tráfego intenso, e interrompeu cinco vezes o fornecimento "
+     "a serviços essenciais. Também evidencia três lacunas: a falta de instrumento para "
+     "exigir a correção imediata de instalações feitas fora do contrato; a dependência "
+     "do religamento automático, inadequado para contatos persistentes; e um inventário "
+     "de riscos que não reconhece o perigo. A identificação do cabo e a existência de "
+     "contrato não impediram a irregularidade. O levantamento "
      "de campo (seção 4.2) verifica se as condições que permitiram esse caso estão "
      "presentes no restante da rede.")
 
