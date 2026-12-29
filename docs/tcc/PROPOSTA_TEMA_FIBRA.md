@@ -40,3 +40,23 @@ distribuidora, se houver.
   poste, fichas F1–F5 e modelo de autorização.
 - `campo_fibra/Planilha_Dados_Fibra.xlsx` — compara altura e afastamento com os
   limites da aba Referencia (editáveis) e calcula os totais (testada no LibreOffice).
+
+## Plano atualizado (29/12/2026)
+
+Documento mestre do plano: "TCC SST: ocupação de postes por cabos de telecom"
+(Claude Docs, https://claude.ai/artifact/6HM8dd9a9q4tbA951udhAc), com
+cronograma, matriz normativa e ficha. Decisões incorporadas ao kit de campo:
+
+- Amostra de 100 postes (50 urbanos, 50 rurais), sistemática em 2 a 3 trechos
+  por estrato; margem de ±10 p.p. no geral e cerca de ±14 p.p. por estrato.
+- Piloto de 5 postes até 02/01/2027; campo de 05 a 16/01/2027; texto à
+  Profa. Renata até 12/02/2027.
+- Entrega: 22/02/2027, conforme o Aviso Monografia Turma 2025 (o documento
+  usava 20/02 como provisória).
+- Limites de referência: Cemig ND-6.6 (12/2024) — 5,0 m (rua), 4,5 m (rural),
+  1,5 m abaixo da MT até 15 kV, 0,6 m abaixo da BT, feixe até 50 mm, reserva e
+  emenda fora do poste; NR-10 Anexo II — zona controlada 1,38 m em 13,8 kV.
+- Marco normativo: Res. Conjunta 4/2014, REN 1.044/2022 e NR-10 de 2004
+  vigentes na entrega; Lei 15.570/2026 e nova NR-10 (Portaria MTE 737/2026)
+  entram em vigor em junho de 2027.
+- Planilha v2 com os campos e a ordem do cabeçalho CSV do documento.

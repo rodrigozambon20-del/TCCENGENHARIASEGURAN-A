@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Gera Planilha_Dados_Fibra.xlsx para o levantamento de postes ocupados por
-cabos de telecomunicações. Compara cada medição com o limite da aba
-Referencia (editável) e calcula os totais do capítulo de resultados.
+Gera Planilha_Dados_Fibra.xlsx (v2) para o levantamento de postes ocupados
+por cabos de telecomunicações.
+
+As colunas seguem a ficha por poste do documento "TCC SST: ocupação de postes
+por cabos de telecom" (Claude Docs, 29/12/2026), na mesma ordem do cabeçalho
+CSV de lá, e depois vêm as verificações calculadas. Os limites ficam na aba
+Referencia e são editáveis: valores iniciais da Cemig ND-6.6 (12/2024), da
+NR-10 (Anexo II, 13,8 kV) e critérios do próprio estudo.
 
 Uso:  python3 gerar_planilha_fibra.py      Requer: pip install openpyxl
 """
@@ -10,17 +15,18 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
-from openpyxl.utils import get_column_letter
+from openpyxl.utils import get_column_letter as L
 
 OUT = "Planilha_Dados_Fibra.xlsx"
 HEAD = PatternFill("solid", fgColor="16233F")
 INPUT = PatternFill("solid", fgColor="FFF8DC")
 CALC = PatternFill("solid", fgColor="E8EEF6")
 RED = PatternFill("solid", fgColor="F4C7C3")
+AMBER = PatternFill("solid", fgColor="FCE8B2")
 WHITE = Font(color="FFFFFF", bold=True)
 thin = Side(style="thin", color="B8C2D0")
 BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
-N = 300                      # linhas de postes
+N = 200
 LAST = N + 1
 
 wb = Workbook()
@@ -31,8 +37,8 @@ def header(ws, cols, widths):
         cell = ws.cell(row=1, column=i, value=c)
         cell.fill = HEAD; cell.font = WHITE; cell.border = BOX
         cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
-        ws.column_dimensions[get_column_letter(i)].width = w
-    ws.row_dimensions[1].height = 54
+        ws.column_dimensions[L(i)].width = w
+    ws.row_dimensions[1].height = 60
     ws.freeze_panes = "B2"
 
 
@@ -50,194 +56,274 @@ def listv(ws, options, rng):
 
 # ------------------------------------------------------------ Leia-me -------
 ws = wb.active; ws.title = "Leia-me"
-ws.column_dimensions["A"].width = 112
+ws.column_dimensions["A"].width = 115
 for i, t in enumerate([
-    "PLANILHA DE DADOS — OCUPAÇÃO DE POSTES POR CABOS DE TELECOMUNICAÇÕES",
+    "PLANILHA DE CAMPO — OCUPAÇÃO DE POSTES POR CABOS DE TELECOMUNICAÇÕES (v2)",
     "",
-    "Células AMARELAS = você preenche.  Células AZUIS = calculadas (não editar).",
-    "Sem nomes: postes T1-01, T1-02…; trechos T1…T4; provedores A, B, C…",
+    "Células AMARELAS = você preenche. Células AZUIS = calculadas (não editar).",
+    "Uma linha por poste. Código: estrato + trecho + nº (U1-007, R2-013).",
+    "Amostra planejada: 100 postes (50 urbanos, 50 rurais), sistemática dentro de 2 a 3 trechos por estrato.",
+    "Tudo medido do chão: medidor laser de altura de cabos ou trena laser. Nunca tocar em cabo ou poste.",
     "",
-    "Postes      — uma linha por poste (ficha F2). Altura: preencha a medida direta (col. H)",
-    "              OU distância horizontal + ângulo + altura dos olhos (cols. I-K).",
-    "Equipes     — observações de equipes de telecom (ficha F3).",
-    "Fotos       — registro fotográfico (ficha F5).",
-    "Resumo      — totais e percentuais automáticos.",
-    "Referencia  — limites usados nas comparações. CONFIRA na NBR 15214 ou na norma da",
-    "              distribuidora e ajuste se necessário: os cálculos se atualizam.",
+    "Postes      — a ficha completa (mesmos campos e ordem do cabeçalho CSV do documento do TCC),",
+    "              seguida das verificações automáticas (colunas azuis).",
+    "Equipes     — observação de equipes de telecom em serviço, quando encontrar.",
+    "Fotos       — registro fotográfico.",
+    "Resumo      — percentuais com margem de erro (IC 95%), geral e por estrato.",
+    "Referencia  — limites usados nas verificações. Ajuste se a NBR 15214 (2024), a GED 0270 da CPFL",
+    "              ou uma norma da CERPRO trouxerem valores diferentes: tudo se recalcula.",
     "",
-    "A altura que conta é a do ponto mais baixo do cabo, normalmente o meio do vão.",
+    "Anonimato: nomes de ocupantes, números operativos e coordenadas ficam só aqui; no TCC aparecem",
+    "como Ocupante A, B… e por trecho.",
 ], 1):
     ws.cell(row=i, column=1, value=t)
 ws["A1"].font = Font(bold=True, size=13, color="16233F")
 
 # ---------------------------------------------------------- Referência -----
 ref = wb.create_sheet("Referencia")
-ref.column_dimensions["A"].width = 44; ref.column_dimensions["B"].width = 14
-ref.column_dimensions["C"].width = 60
-rows = [("Local do vão", "Altura mín. (m)", "Fonte / observação"),
-        ("Rua/avenida", 5.00, "NBR 15214 — conferir"),
-        ("Entrada de veículos", 4.50, "NBR 15214 (entradas de prédios / uso restrito a veículos) — conferir"),
-        ("Rodovia/ferrovia", 6.00, "6,00 a 7,00 m conforme a fonte (7,00 em rodovias federais em algumas normas) — conferir"),
-        ("Só pedestres", None, "Preencher com o valor da norma da distribuidora, se houver"),
-        ("", None, ""),
-        ("Outros requisitos", "Valor", ""),
-        ("Afastamento mín. telecom – neutro (m)", 0.60, "NBR 15214 — conferir"),
-        ("Distância mín. da caixa de emenda/reserva ao poste (m)", 2.00, "NBR 15214 — registrado na col. U (S/N)"),
-        ("Diâmetro máx. por ponto de fixação (mm)", 65, "NBR 15214 — referência para a discussão")]
-for i, row in enumerate(rows, 1):
+for c, w in zip("ABC", (52, 12, 70)):
+    ref.column_dimensions[c].width = w
+REF = [
+    ("Parâmetro", "Valor", "Fonte / observação"),
+    ("Altura mínima do cabo no vão — urbano, sobre rua (m)", 5.0, "Cemig ND-6.6 (12/2024), Tab. 2; conferir NBR 15214"),
+    ("Altura mínima do cabo no vão — rural, tráfego (m)", 4.5, "Cemig ND-6.6, Tab. 2"),
+    ("Altura mínima sobre calçada / via de pedestres (m)", 3.0, "Valor do plano do TCC; conferir na NBR 15214"),
+    ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5, "Cemig ND-6.6, Tab. 1"),
+    ("Raio da zona controlada da NR-10 em 13,8 kV (m)", 1.38, "NR-10, Anexo II (Rc); zona de risco Rr = 0,38 m"),
+    ("Afastamento mínimo telecom → BT (m)", 0.6, "Cemig ND-6.6, Tab. 1"),
+    ("Cabo ao alcance do público abaixo de (m)", 2.5, "Critério deste estudo, não de norma"),
+    ("Nível de risco: limite superior de BAIXO", 4, "Ajustar à matriz do PGR da organização (S × P, 1 a 5)"),
+    ("Nível de risco: limite superior de MODERADO", 9, "Ajustar à matriz do PGR"),
+    ("Nível de risco: limite superior de ALTO", 16, "Acima disso: MUITO ALTO"),
+]
+for i, row in enumerate(REF, 1):
     for j, v in enumerate(row, 1):
-        c = ref.cell(row=i, column=j, value=v)
-        if i in (1, 7):
+        c = ref.cell(row=i, column=j, value=v); c.border = BOX
+        if i == 1:
             c.fill = HEAD; c.font = WHITE
-        elif v is not None and v != "":
-            c.border = BOX
-for r in (2, 3, 4, 5, 8, 9, 10):
+for r in range(2, len(REF) + 1):
     ref.cell(row=r, column=2).fill = INPUT
-AFAST = "Referencia!$B$8"
+R_URB, R_RUR, R_CAL, R_MT, R_ZC, R_BT, R_ALC, R_B, R_M, R_A = (
+    f"Referencia!$B${r}" for r in range(2, 12))
 
 # ------------------------------------------------------------- Postes -------
 ws = wb.create_sheet("Postes", 1)
-cols = ["Poste", "Trecho", "Data", "Local do vão", "Estrutura elétrica",
-        "Nº cabos telecom", "Nº pontos de fixação",
-        "Altura mín. meio do vão — medida direta (m)", "Dist. horizontal (m) [método ângulo]",
-        "Ângulo de visada (°)", "Altura dos olhos (m)", "Altura considerada (m)",
-        "Limite (m)", "Altura OK?", "Altura do neutro no poste (m)",
-        "Altura telecom mais alto no poste (m)", "Afastamento telecom–neutro (m)",
-        "Afastamento OK?", "Plaqueta em todos os cabos?", "Sobra enrolada no poste?",
-        "Caixa de emenda < 2 m do poste?", "Equipamento ativo no poste?",
-        "Cabo solto/caído/abandonado?", "Cabo encostando na rede/ferragem?",
-        "Poste danificado/inclinado?", "Obstrução da subida", "Nº de não conformidades",
-        "Poste irregular?", "Nº das fotos", "Observações"]
-header(ws, cols, [9, 7, 11, 17, 15, 9, 9, 13, 12, 10, 9, 11, 9, 9, 11, 11, 12,
-                  11, 12, 11, 12, 11, 12, 12, 11, 11, 11, 10, 10, 28])
+FIELDS = [  # (cabeçalho, largura, tipo)  tipo: in = entrada, calc = fórmula
+    ("codigo", 10, "in"), ("data_hora", 15, "in"), ("latitude", 11, "in"),
+    ("longitude", 11, "in"), ("estrato", 9, "in"), ("trecho", 14, "in"),
+    ("num_operativo", 11, "in"), ("detentora", 10, "in"), ("material_poste", 13, "in"),
+    ("equipamento", 13, "in"), ("rede_mt", 10, "in"), ("rede_bt", 12, "in"),
+    ("esquina_derivacao", 10, "in"), ("n_cabos_telecom", 9, "in"),
+    ("n_pontos_ocupados", 9, "in"), ("n_com_plaqueta", 9, "in"),
+    ("ocupantes_identificados", 18, "in"), ("n_sem_identificacao", 10, "in"),
+    ("n_sem_uso", 9, "in"), ("feixe_acima_50mm", 9, "in"), ("reserva_tecnica", 13, "in"),
+    ("n_caixas_no_poste", 9, "in"), ("ativo_no_poste", 9, "in"),
+    ("altura_telecom_m", 10, "in"), ("altura_mt_m", 10, "in"),
+    ("afast_telecom_mt_m", 10, "calc"), ("afast_telecom_bt_m", 10, "in"),
+    ("altura_min_vao_m", 10, "in"), ("contato_rede", 9, "in"),
+    ("fixacao_fora_faixa", 9, "in"), ("poste_danificado", 9, "in"),
+    ("perigo_principal", 18, "in"), ("expostos", 16, "in"), ("severidade", 9, "in"),
+    ("probabilidade", 9, "in"), ("nivel_risco", 8, "calc"),
+    ("cabo_ao_alcance", 9, "in"), ("altura_min_calcada_m", 10, "in"),
+    ("cabo_cruza_via", 9, "in"), ("uso_do_local", 16, "in"), ("movimento", 10, "in"),
+    ("fotos", 10, "in"), ("observacoes", 28, "in"),
+    # verificações
+    ("✓ limite do vão (m)", 9, "calc"), ("✓ altura do vão", 9, "calc"),
+    ("✓ afast. MT ≥ 1,5 m", 9, "calc"), ("✓ telecom dentro da zona controlada NR-10 (< 1,38 m)", 11, "calc"),
+    ("✓ afast. BT ≥ 0,6 m", 9, "calc"), ("✓ altura sobre calçada", 9, "calc"),
+    ("✓ telecom em poste com equipamento ou de esquina", 11, "calc"),
+    ("✓ nº de não conformidades", 9, "calc"), ("✓ poste irregular", 9, "calc"),
+    ("✓ classe de risco", 11, "calc"),
+]
+header(ws, [f[0] for f in FIELDS], [f[1] for f in FIELDS])
+C = {name: L(i) for i, (name, _, _) in enumerate(FIELDS, 1)}
+idx = {name: i for i, (name, _, _) in enumerate(FIELDS, 1)}
+
 for r in range(2, LAST + 1):
-    f = {
-        12: f'=IF(H{r}<>"",H{r},IF(AND(I{r}<>"",J{r}<>""),ROUND(I{r}*TAN(RADIANS(J{r}))+IF(K{r}="",1.6,K{r}),2),""))',
-        13: f'=IF(D{r}="","",IFERROR(IF(VLOOKUP(D{r},Referencia!$A$2:$B$5,2,FALSE)="","",VLOOKUP(D{r},Referencia!$A$2:$B$5,2,FALSE)),""))',
-        14: f'=IF(OR(L{r}="",M{r}=""),"",IF(L{r}>=M{r},"C","NC"))',
-        17: f'=IF(OR(O{r}="",P{r}=""),"",ROUND(O{r}-P{r},2))',
-        18: f'=IF(Q{r}="","",IF(Q{r}>={AFAST},"C","NC"))',
-        27: (f'=IF(F{r}="","",(N{r}="NC")+(R{r}="NC")+(S{r}="Não")+(S{r}="Parcial")'
-             f'+(T{r}="Sim")+(U{r}="Sim")+(V{r}="Sim")+(W{r}="Sim")+(X{r}="Sim"))'),
-        28: f'=IF(AA{r}="","",IF(AA{r}>0,"Sim","Não"))',
+    c = {k: f"{v}{r}" for k, v in C.items()}
+    F = {
+        "afast_telecom_mt_m": f'=IF(OR({c["altura_mt_m"]}="",{c["altura_telecom_m"]}=""),"",ROUND({c["altura_mt_m"]}-{c["altura_telecom_m"]},2))',
+        "nivel_risco": f'=IF(OR({c["severidade"]}="",{c["probabilidade"]}=""),"",{c["severidade"]}*{c["probabilidade"]})',
+        "✓ limite do vão (m)": f'=IF({c["estrato"]}="Urbano",{R_URB},IF({c["estrato"]}="Rural",{R_RUR},""))',
+        "✓ altura do vão": f'=IF(OR({c["altura_min_vao_m"]}="",{C["✓ limite do vão (m)"]}{r}=""),"",IF({c["altura_min_vao_m"]}>={C["✓ limite do vão (m)"]}{r},"C","NC"))',
+        "✓ afast. MT ≥ 1,5 m": f'=IF({c["afast_telecom_mt_m"]}="","",IF({c["afast_telecom_mt_m"]}>={R_MT},"C","NC"))',
+        "✓ telecom dentro da zona controlada NR-10 (< 1,38 m)": f'=IF({c["afast_telecom_mt_m"]}="","",IF({c["afast_telecom_mt_m"]}<{R_ZC},"Sim","Não"))',
+        "✓ afast. BT ≥ 0,6 m": f'=IF({c["afast_telecom_bt_m"]}="","",IF({c["afast_telecom_bt_m"]}>={R_BT},"C","NC"))',
+        "✓ altura sobre calçada": f'=IF({c["altura_min_calcada_m"]}="","",IF({c["altura_min_calcada_m"]}>={R_CAL},"C","NC"))',
+        "✓ telecom em poste com equipamento ou de esquina": (
+            f'=IF({c["n_cabos_telecom"]}="","",IF(AND({c["n_cabos_telecom"]}>0,OR(AND({c["equipamento"]}<>"",'
+            f'{c["equipamento"]}<>"Nenhum"),{c["esquina_derivacao"]}="Sim")),"NC","C"))'),
+        "✓ nº de não conformidades": (
+            f'=IF({c["n_cabos_telecom"]}="","",'
+            f'({C["✓ altura do vão"]}{r}="NC")+({C["✓ afast. MT ≥ 1,5 m"]}{r}="NC")'
+            f'+({C["✓ afast. BT ≥ 0,6 m"]}{r}="NC")+({C["✓ altura sobre calçada"]}{r}="NC")'
+            f'+({C["✓ telecom em poste com equipamento ou de esquina"]}{r}="NC")'
+            f'+(N({c["n_sem_identificacao"]})>0)+(N({c["n_sem_uso"]})>0)'
+            f'+({c["feixe_acima_50mm"]}="Sim")+({c["reserva_tecnica"]}="Presa no poste")'
+            f'+(N({c["n_caixas_no_poste"]})>0)+({c["ativo_no_poste"]}="Sim")'
+            f'+({c["contato_rede"]}="Sim")+({c["fixacao_fora_faixa"]}="Sim")'
+            f'+({c["cabo_ao_alcance"]}="Sim"))'),
+        "✓ poste irregular": f'=IF({C["✓ nº de não conformidades"]}{r}="","",IF({C["✓ nº de não conformidades"]}{r}>0,"Sim","Não"))',
+        "✓ classe de risco": (
+            f'=IF({c["nivel_risco"]}="","",IF({c["nivel_risco"]}<={R_B},"Baixo",IF({c["nivel_risco"]}<={R_M},'
+            f'"Moderado",IF({c["nivel_risco"]}<={R_A},"Alto","Muito alto"))))'),
     }
-    for c, v in f.items():
-        ws.cell(row=r, column=c, value=v)
-    ws.cell(row=r, column=3).number_format = "DD/MM/YYYY"
-paint(ws, 2, LAST, 1, 11, INPUT); paint(ws, 2, LAST, 15, 16, INPUT)
-paint(ws, 2, LAST, 19, 26, INPUT); paint(ws, 2, LAST, 29, 30, INPUT)
-paint(ws, 2, LAST, 12, 14, CALC); paint(ws, 2, LAST, 17, 18, CALC)
-paint(ws, 2, LAST, 27, 28, CALC)
-listv(ws, ["T1", "T2", "T3", "T4", "T5", "T6"], f"B2:B{LAST}")
-listv(ws, ["Rua/avenida", "Entrada de veículos", "Rodovia/ferrovia", "Só pedestres"], f"D2:D{LAST}")
-listv(ws, ["Prim.+sec.", "Só primário", "Só secundário", "Com trafo/chave"], f"E2:E{LAST}")
-listv(ws, ["Sim", "Não", "Parcial"], f"S2:S{LAST}")
-for col in "TUVWXY":
-    listv(ws, ["Sim", "Não"], f"{col}2:{col}{LAST}")
-listv(ws, ["Baixa", "Média", "Alta"], f"Z2:Z{LAST}")
-for col in ("N", "R"):
-    ws.conditional_formatting.add(f"{col}2:{col}{LAST}",
-                                  FormulaRule(formula=[f'{col}2="NC"'], fill=RED))
-ws.conditional_formatting.add(f"AB2:AB{LAST}", FormulaRule(formula=['AB2="Sim"'], fill=RED))
+    for name, formula in F.items():
+        ws.cell(row=r, column=idx[name], value=formula)
+
+for i, (name, _, kind) in enumerate(FIELDS, 1):
+    paint(ws, 2, LAST, i, i, CALC if kind == "calc" else INPUT)
+
+
+def rng(name):
+    return f"{C[name]}2:{C[name]}{LAST}"
+
+
+SIMNAO = ["Sim", "Não"]
+listv(ws, ["Urbano", "Rural"], rng("estrato"))
+listv(ws, ["CPFL", "CERPRO", "Outra"], rng("detentora"))
+listv(ws, ["Concreto DT", "Concreto circular", "Madeira"], rng("material_poste"))
+listv(ws, ["Nenhum", "Transformador", "Chave", "Religador", "Para-raios"], rng("equipamento"))
+listv(ws, ["Nua", "Compacta", "Ausente"], rng("rede_mt"))
+listv(ws, ["Multiplexada", "Nua", "Ausente"], rng("rede_bt"))
+listv(ws, ["Ausente", "No vão", "Presa no poste"], rng("reserva_tecnica"))
+listv(ws, ["Choque por aproximação da MT", "Queda de cabo na via", "Queda de altura", "Outro"],
+      rng("perigo_principal"))
+listv(ws, ["Eletricista da distribuidora", "Instalador de telecom", "Pedestre", "Motorista/motociclista"],
+      rng("expostos"))
+listv(ws, ["1", "2", "3", "4", "5"], rng("severidade"))
+listv(ws, ["1", "2", "3", "4", "5"], rng("probabilidade"))
+listv(ws, ["Escola", "Ponto de ônibus", "Comércio", "Residência", "Estrada rural"], rng("uso_do_local"))
+listv(ws, ["Baixo", "Médio", "Alto"], rng("movimento"))
+for k in ("esquina_derivacao", "feixe_acima_50mm", "ativo_no_poste", "contato_rede",
+          "fixacao_fora_faixa", "poste_danificado", "cabo_ao_alcance", "cabo_cruza_via"):
+    listv(ws, SIMNAO, rng(k))
+for k in ("✓ altura do vão", "✓ afast. MT ≥ 1,5 m", "✓ afast. BT ≥ 0,6 m", "✓ altura sobre calçada",
+          "✓ telecom em poste com equipamento ou de esquina"):
+    col = C[k]
+    ws.conditional_formatting.add(rng(k), FormulaRule(formula=[f'{col}2="NC"'], fill=RED))
+for k in ("✓ telecom dentro da zona controlada NR-10 (< 1,38 m)", "✓ poste irregular"):
+    col = C[k]
+    ws.conditional_formatting.add(rng(k), FormulaRule(formula=[f'{col}2="Sim"'], fill=RED))
+col = C["✓ classe de risco"]
+ws.conditional_formatting.add(rng("✓ classe de risco"),
+                              FormulaRule(formula=[f'OR({col}2="Alto",{col}2="Muito alto")'], fill=RED))
+ws.conditional_formatting.add(rng("✓ classe de risco"), FormulaRule(formula=[f'{col}2="Moderado"'], fill=AMBER))
 
 # ------------------------------------------------------------- Equipes ------
-ws = wb.create_sheet("Equipes")
+eq = wb.create_sheet("Equipes")
 items = ["Sinalização viária", "Escada apoiada no poste (não nos cabos) e estabilizada",
          "Escada isolante", "Conectado acima de 2 m", "Pessoa no solo apoiando/controlando trânsito",
          "Distância da rede elétrica", "Capacete com jugular, luvas, calçado",
          "Suspensão em chuva/vento", "Cabo novo na faixa e com plaqueta"]
-header(ws, ["Data", "Trecho", "Provedor (letra)", "Nº pessoas", "Atividade"] + items
-       + ["Nº de NC", "Obs."], [11, 7, 9, 8, 18] + [13] * 9 + [8, 30])
+header(eq, ["Data", "Trecho", "Ocupante (letra)", "Nº pessoas", "Atividade"] + items + ["Nº de NC", "Obs."],
+       [11, 12, 9, 8, 18] + [13] * 9 + [8, 30])
 for r in range(2, 42):
-    ws.cell(row=r, column=15, value=f'=IF(A{r}="","",COUNTIF(F{r}:N{r},"NC"))')
-paint(ws, 2, 41, 1, 14, INPUT); paint(ws, 2, 41, 16, 16, INPUT); paint(ws, 2, 41, 15, 15, CALC)
-listv(ws, ["C", "NC", "NA"], "F2:N41")
-ws.conditional_formatting.add("F2:N41", FormulaRule(formula=['F2="NC"'], fill=RED))
+    eq.cell(row=r, column=15, value=f'=IF(A{r}="","",COUNTIF(F{r}:N{r},"NC"))')
+paint(eq, 2, 41, 1, 14, INPUT); paint(eq, 2, 41, 16, 16, INPUT); paint(eq, 2, 41, 15, 15, CALC)
+listv(eq, ["C", "NC", "NA"], "F2:N41")
+eq.conditional_formatting.add("F2:N41", FormulaRule(formula=['F2="NC"'], fill=RED))
 
 # --------------------------------------------------------------- Fotos ------
-ws = wb.create_sheet("Fotos")
-header(ws, ["Nº foto", "Data", "Poste/trecho", "O que mostra", "Desfocar?", "Arquivo"],
-       [9, 11, 12, 50, 11, 28])
-paint(ws, 2, 151, 1, 6, INPUT)
-listv(ws, ["Sim", "Não"], "E2:E151")
+fo = wb.create_sheet("Fotos")
+header(fo, ["Nº foto", "Poste", "Tipo (geral / topo / plaqueta / outra)", "O que mostra", "Desfocar?", "Arquivo"],
+       [9, 10, 16, 50, 11, 28])
+paint(fo, 2, 401, 1, 6, INPUT)
+listv(fo, SIMNAO, "E2:E401")
 
 # -------------------------------------------------------------- Resumo ------
-ws = wb.create_sheet("Resumo", 2)
-ws.column_dimensions["A"].width = 58
-for c in "BCDEFG":
-    ws.column_dimensions[c].width = 12
-P = f"Postes!$A$2:$AB${LAST}"
-def col(c):
-    return f"Postes!${c}$2:${c}${LAST}"
-n_postes = f'COUNT({col("F")})'
-lines = [
-    ("GERAL", None),
-    ("Postes levantados", f'={n_postes}'),
-    ("Postes com pelo menos 1 não conformidade", f'=COUNTIF({col("AB")},"Sim")'),
-    ("% de postes irregulares", f'=IFERROR(COUNTIF({col("AB")},"Sim")/{n_postes},"")'),
-    ("Média de cabos de telecom por poste", f'=IFERROR(ROUND(AVERAGE({col("F")}),1),"")'),
-    ("Máximo de cabos em um poste", f'=IFERROR(MAX({col("F")}),"")'),
-    ("Média de pontos de fixação por poste", f'=IFERROR(ROUND(AVERAGE({col("G")}),1),"")'),
-    ("", None),
-    ("ALTURA AO SOLO (vãos)", None),
-    ("Vãos avaliados", f'=COUNTIF({col("N")},"C")+COUNTIF({col("N")},"NC")'),
-    ("Vãos abaixo da altura mínima", f'=COUNTIF({col("N")},"NC")'),
-    ("% de vãos abaixo da altura mínima",
-     f'=IFERROR(COUNTIF({col("N")},"NC")/(COUNTIF({col("N")},"C")+COUNTIF({col("N")},"NC")),"")'),
-    ("Menor altura encontrada (m)", f'=IFERROR(IF(COUNT({col("L")})=0,"",MIN({col("L")})),"")'),
-    ("", None),
-    ("AFASTAMENTO TELECOM – REDE ELÉTRICA", None),
-    ("Postes avaliados", f'=COUNTIF({col("R")},"C")+COUNTIF({col("R")},"NC")'),
-    ("Postes com afastamento abaixo do mínimo", f'=COUNTIF({col("R")},"NC")'),
-    ("% abaixo do mínimo",
-     f'=IFERROR(COUNTIF({col("R")},"NC")/(COUNTIF({col("R")},"C")+COUNTIF({col("R")},"NC")),"")'),
-    ("Menor afastamento encontrado (m)", f'=IFERROR(IF(COUNT({col("Q")})=0,"",MIN({col("Q")})),"")'),
-    ("", None),
-    ("FREQUÊNCIA DAS IRREGULARIDADES (nº de postes)", None),
-    ("Sem plaqueta (não ou parcial)", f'=COUNTIF({col("S")},"Não")+COUNTIF({col("S")},"Parcial")'),
-    ("Sobra de cabo enrolada no poste", f'=COUNTIF({col("T")},"Sim")'),
-    ("Caixa de emenda a menos de 2 m do poste", f'=COUNTIF({col("U")},"Sim")'),
-    ("Equipamento ativo no poste", f'=COUNTIF({col("V")},"Sim")'),
-    ("Cabo solto, caído ou abandonado", f'=COUNTIF({col("W")},"Sim")'),
-    ("Cabo encostando na rede ou ferragem", f'=COUNTIF({col("X")},"Sim")'),
-    ("Poste danificado ou inclinado", f'=COUNTIF({col("Y")},"Sim")'),
-    ("", None),
-    ("OBSTRUÇÃO DA SUBIDA (risco ao eletricista)", None),
-    ("Postes com obstrução alta", f'=COUNTIF({col("Z")},"Alta")'),
-    ("Média de cabos nos postes com obstrução alta",
-     f'=IFERROR(ROUND(AVERAGEIF({col("Z")},"Alta",{col("F")}),1),"")'),
-    ("Média de cabos nos postes com obstrução baixa",
-     f'=IFERROR(ROUND(AVERAGEIF({col("Z")},"Baixa",{col("F")}),1),"")'),
-    ("", None),
-    ("EQUIPES DE TELECOM OBSERVADAS", None),
-    ("Equipes observadas", '=COUNTA(Equipes!A2:A41)'),
-    ("Sem sinalização viária (NC)", '=COUNTIF(Equipes!F2:F41,"NC")'),
-    ("Escada apoiada nos cabos / sem estabilização (NC)", '=COUNTIF(Equipes!G2:G41,"NC")'),
-    ("Sem conexão acima de 2 m (NC)", '=COUNTIF(Equipes!I2:I41,"NC")'),
-]
-for i, (lab, f) in enumerate(lines, 1):
-    a = ws.cell(row=i, column=1, value=lab)
-    if f is None and lab:
-        a.font = Font(bold=True, color="16233F")
-    elif f:
-        c = ws.cell(row=i, column=2, value=f); c.fill = CALC; c.border = BOX
-        if lab.startswith("%"):
-            c.number_format = "0.0%"
-# por trecho
-start = len(lines) + 2
-ws.cell(row=start, column=1, value="POR TRECHO").font = Font(bold=True, color="16233F")
-heads = ["Trecho", "Postes", "Irregulares", "% irregulares", "Vãos NC altura", "Afast. NC"]
-for j, h in enumerate(heads, 1):
-    c = ws.cell(row=start + 1, column=j, value=h); c.fill = HEAD; c.font = WHITE
-for k, t in enumerate(["T1", "T2", "T3", "T4", "T5", "T6"]):
-    r = start + 2 + k
-    ws.cell(row=r, column=1, value=t)
-    ws.cell(row=r, column=2, value=f'=COUNTIFS({col("B")},"{t}",{col("F")},"<>")')
-    ws.cell(row=r, column=3, value=f'=COUNTIFS({col("B")},"{t}",{col("AB")},"Sim")')
-    c = ws.cell(row=r, column=4, value=f'=IFERROR(C{r}/B{r},"")'); c.number_format = "0.0%"
-    ws.cell(row=r, column=5, value=f'=COUNTIFS({col("B")},"{t}",{col("N")},"NC")')
-    ws.cell(row=r, column=6, value=f'=COUNTIFS({col("B")},"{t}",{col("R")},"NC")')
-    paint(ws, r, r, 2, 6, CALC)
+rs = wb.create_sheet("Resumo", 2)
+rs.column_dimensions["A"].width = 60
+for cl in "BCD":
+    rs.column_dimensions[cl].width = 14
+for j, h in enumerate(["Indicador", "Geral", "Urbano", "Rural"], 1):
+    cell = rs.cell(row=1, column=j, value=h); cell.fill = HEAD; cell.font = WHITE
+
+
+def col(name):
+    return f"Postes!${C[name]}$2:${C[name]}${LAST}"
+
+
+EST = col("estrato")
+
+
+def cnt(name, crit, estr=None):
+    if estr is None:
+        return f'COUNTIFS({col(name)},"{crit}",{EST},"<>")'
+    return f'COUNTIFS({col(name)},"{crit}",{EST},"{estr}")'
+
+
+def npost(estr=None):
+    if estr is None:
+        return f'COUNTIFS({col("n_cabos_telecom")},"<>",{EST},"<>")'
+    return f'COUNTIFS({col("n_cabos_telecom")},"<>",{EST},"{estr}")'
+
+
+def pct(name, bad, good, estr):
+    b = cnt(name, bad, estr); g = cnt(name, good, estr)
+    return f'=IFERROR({b}/({b}+{g}),"")'
+
+
+rows = []
+rows.append(("Postes levantados", [f"={npost(e)}" for e in (None, "Urbano", "Rural")], None))
+rows.append(("% de postes irregulares (ao menos 1 não conformidade)",
+             [pct("✓ poste irregular", "Sim", "Não", e) for e in (None, "Urbano", "Rural")], "pct"))
+rows.append(("  margem de erro (IC 95%, ± pontos percentuais)", "MARGEM", "pct"))
+rows.append(("Média de cabos de telecom por poste",
+             [f'=IFERROR(ROUND(AVERAGEIFS({col("n_cabos_telecom")},{EST},"{e}"),1),"")' if e else
+              f'=IFERROR(ROUND(AVERAGE({col("n_cabos_telecom")}),1),"")' for e in (None, "Urbano", "Rural")], None))
+rows.append(("Máximo de cabos em um poste",
+             [f'=IFERROR(_xlfn.MAXIFS({col("n_cabos_telecom")},{EST},"{e}"),"")' if e else
+              f'=IFERROR(MAX({col("n_cabos_telecom")}),"")' for e in (None, "Urbano", "Rural")], None))
+for lab, name, bad, good in [
+    ("% vãos abaixo da altura mínima", "✓ altura do vão", "NC", "C"),
+    ("% afastamento telecom–MT abaixo de 1,5 m", "✓ afast. MT ≥ 1,5 m", "NC", "C"),
+    ("% telecom dentro da zona controlada da NR-10 (< 1,38 m)",
+     "✓ telecom dentro da zona controlada NR-10 (< 1,38 m)", "Sim", "Não"),
+    ("% afastamento telecom–BT abaixo de 0,6 m", "✓ afast. BT ≥ 0,6 m", "NC", "C"),
+    ("% calçadas com cabo abaixo de 3,0 m", "✓ altura sobre calçada", "NC", "C"),
+    ("% telecom em poste com equipamento ou de esquina",
+     "✓ telecom em poste com equipamento ou de esquina", "NC", "C"),
+]:
+    rows.append((lab, [pct(name, bad, good, e) for e in (None, "Urbano", "Rural")], "pct"))
+for lab, name, crit in [
+    ("% postes com cabo sem identificação", "n_sem_identificacao", ">0"),
+    ("% postes com cabo aparentemente sem uso", "n_sem_uso", ">0"),
+    ("% postes com caixa de emenda/terminação no poste", "n_caixas_no_poste", ">0"),
+    ("% postes com sobra (reserva técnica) presa no poste", "reserva_tecnica", "Presa no poste"),
+    ("% postes com feixe acima de 50 mm", "feixe_acima_50mm", "Sim"),
+    ("% postes com equipamento ativo no poste", "ativo_no_poste", "Sim"),
+    ("% postes com cabo em contato com a rede/estrutura", "contato_rede", "Sim"),
+    ("% postes com fixação fora da faixa de telecom", "fixacao_fora_faixa", "Sim"),
+    ("% postes com cabo ao alcance do público (< 2,5 m)", "cabo_ao_alcance", "Sim"),
+    ("% postes danificados, inclinados ou sobrecarregados", "poste_danificado", "Sim"),
+]:
+    rows.append((lab, [f'=IFERROR({cnt(name, crit, e)}/{npost(e)},"")' for e in (None, "Urbano", "Rural")], "pct"))
+for classe in ("Baixo", "Moderado", "Alto", "Muito alto"):
+    rows.append((f"Postes com risco {classe.lower()}",
+                 [f"={cnt('✓ classe de risco', classe, e)}" for e in (None, "Urbano", "Rural")], None))
+rows.append(("Equipes de telecom observadas", ['=COUNTA(Equipes!A2:A41)', "", ""], None))
+rows.append(("  sem sinalização viária", ['=COUNTIF(Equipes!F2:F41,"NC")', "", ""], None))
+rows.append(("  escada apoiada nos cabos / sem estabilização", ['=COUNTIF(Equipes!G2:G41,"NC")', "", ""], None))
+
+r = 2
+for lab, vals, fmt in rows:
+    rs.cell(row=r, column=1, value=lab)
+    if vals == "MARGEM":
+        for j in range(3):
+            colL = "BCD"[j]
+            f = f'=IFERROR(1.96*SQRT({colL}{r-1}*(1-{colL}{r-1})/{colL}{r-2}),"")'
+            cell = rs.cell(row=r, column=2 + j, value=f)
+            cell.fill = CALC; cell.border = BOX; cell.number_format = "0.0%"
+    else:
+        for j, v in enumerate(vals):
+            if v == "":
+                continue
+            cell = rs.cell(row=r, column=2 + j, value=v)
+            cell.fill = CALC; cell.border = BOX
+            if fmt == "pct":
+                cell.number_format = "0.0%"
+    r += 1
 
 wb.save(OUT)
-print(f"OK: {OUT}")
+print(f"OK: {OUT} — {len(FIELDS)} colunas na aba Postes")

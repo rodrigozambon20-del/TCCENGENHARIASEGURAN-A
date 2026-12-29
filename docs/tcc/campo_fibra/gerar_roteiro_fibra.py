@@ -156,9 +156,10 @@ bullets([
     "planilha direto no celular), a **F3** sempre que encontrar uma equipe "
     "trabalhando no poste, a **F4** uma por eletricista entrevistado, a **F5** "
     "acompanha todo o estudo.",
-    "**Sem nomes nas fichas.** Postes por código (T1-01, T1-02… = trecho 1, "
-    "poste 1); trechos por código (T1, T2…); eletricistas por E1, E2…; "
-    "provedores por letra (Provedor A, B…). Guarde a relação dos códigos só com você.",
+    "**Códigos:** postes por estrato + trecho + número (U1-007 = urbano, "
+    "trecho 1, poste 7; R2-013 = rural); eletricistas por E1, E2…; ocupantes "
+    "por letra (Ocupante A, B…) no TCC. Nomes, números operativos e "
+    "coordenadas ficam só nos seus dados.",
     "Lance os dados em **Planilha_Dados_Fibra.xlsx** (mesma pasta): ela "
     "compara cada medição com o limite da norma e faz os totais.",
     "Antes do primeiro dia, peça a autorização do **Anexo A**.",
@@ -205,11 +206,11 @@ table(["#", "Tarefa", "Quando", "Feito"],
              "notificações de irregularidade, registros de ocorrências "
              "envolvendo cabos de telecom", "antes da 1ª saída", "☐"],
        ["3", "Conseguir o instrumento de medição de altura (ver 1.1)", "antes da 1ª saída", "☐"],
-       ["4", "Escolher os trechos (ver 1.2) e definir os códigos T1, T2…", "antes da 1ª saída", "☐"],
+       ["4", "Escolher 2 a 3 trechos por estrato (urbano e rural) e sortear o 1º poste de cada um (ver 1.2)", "antes da 1ª saída", "☐"],
        ["5", "Imprimir fichas; colete refletivo, prancheta, trena comum "
              "(para distâncias no chão), celular carregado com GPS", "véspera", "☐"],
-       ["6", "Saída piloto: medir 5 postes para testar o método e as fichas", "1ª saída", "☐"],
-       ["7", "Agendar 4 a 6 entrevistas com eletricistas (F4)", "novembro", "☐"]],
+       ["6", "Piloto: 5 postes de um trecho urbano de Promissão, marcando o tempo de cada ficha", "até 02/01/2027", "☐"],
+       ["7", "Agendar 4 a 6 entrevistas com eletricistas (F4)", "janeiro", "☐"]],
       [0.8, 11.6, 3.4, 1.4])
 
 doc.add_heading("1.1  Como medir a altura dos cabos do chão", level=2)
@@ -235,35 +236,42 @@ p("**Onde medir:** a altura que conta é a do **ponto mais baixo do cabo**, "
 
 doc.add_heading("1.2  Amostra", level=2)
 bullets([
-    "Meta: **60 a 100 postes consecutivos** (com o vão seguinte), em 4 trechos:",
-    "T1 — centro/avenida comercial; T2 — bairro residencial; T3 — via com "
-    "travessia de rua movimentada; T4 — trecho rural ou de estrada.",
-    "Em cada trecho, postes **seguidos**, sem escolher “os piores”: isso dá "
-    "valor estatístico (percentual de postes irregulares).",
+    "**100 postes: 50 urbanos e 50 rurais.** Com 100 postes, a proporção geral "
+    "(ex.: % de postes irregulares) sai com margem de cerca de ±10 pontos "
+    "percentuais (IC 95%); cada estrato de 50, com cerca de ±14 pontos.",
+    "Em cada estrato, **2 a 3 trechos**, com **amostragem sistemática**: "
+    "sorteie o primeiro poste e siga um a cada k postes (k = total de postes "
+    "do trecho ÷ fichas previstas no trecho). Nada de escolher “os piores”.",
+    "O piloto de 5 postes mostra o tempo por ficha e define quantos dias de "
+    "campo cada estrato precisa.",
 ])
 
 doc.add_heading("1.3  Valores de referência (conferir antes da redação)", level=2)
 table(["Requisito", "Valor", "Fonte"],
-      [["Altura mínima do cabo ao solo — ruas e avenidas", "5,00 m", "NBR 15214"],
-       ["Altura mínima — entradas de prédios / locais de uso restrito a veículos", "4,50 m", "NBR 15214"],
-       ["Altura mínima — travessia de rodovia/ferrovia", "6,00 m a 7,00 m (varia por fonte)", "NBR 15214 / normas de distribuidoras"],
-       ["Afastamento mínimo entre telecom e o neutro da rede elétrica", "0,60 m", "NBR 15214"],
-       ["Caixa de emenda e reserva técnica (sobra)", "no vão, ≥ 2,0 m do poste", "NBR 15214"],
-       ["Diâmetro máximo do conjunto por ponto de fixação", "65 mm", "NBR 15214"],
-       ["Faixa de ocupação reservada à telecom no poste", "500 mm", "NBR 15214"],
-       ["Identificação dos cabos e equipamentos pela ocupante", "obrigatória", "NBR 15214 / Res. Conj. ANEEL-Anatel nº 4/2014"]],
-      [9.6, 4.0, 3.8])
-p("Se a distribuidora tiver **norma própria de compartilhamento**, ela "
-  "prevalece no estudo de caso (ajuste os limites na aba Referencia da planilha).",
-  italic=True, size=9)
+      [["Altura mínima do cabo no vão — urbano, sobre rua", "5,0 m", "Cemig ND-6.6 (12/2024), Tab. 2"],
+       ["Altura mínima do cabo no vão — rural, com tráfego", "4,5 m", "Cemig ND-6.6, Tab. 2"],
+       ["Altura mínima sobre calçada / via de pedestres", "3,0 m", "plano do TCC; conferir na NBR 15214"],
+       ["Afastamento telecom → MT (até 15 kV)", "1,5 m", "Cemig ND-6.6, Tab. 1"],
+       ["Zona controlada da NR-10 em 13,8 kV (Rc) / zona de risco (Rr)", "1,38 m / 0,38 m", "NR-10, Anexo II"],
+       ["Afastamento telecom → BT", "0,6 m", "Cemig ND-6.6, Tab. 1"],
+       ["Diâmetro máximo do feixe", "50 mm", "Cemig ND-6.6"],
+       ["Reserva técnica e emenda", "fora do poste, a 1,5 m dele", "Cemig ND-6.6; CPFL GED 0270"],
+       ["Telecom em poste com transformador ou de esquina", "não permitido", "Cemig ND-6.6"],
+       ["Pontos de fixação", "no máximo 1 por prestadora em cada poste", "Res. Conj. ANEEL/Anatel nº 4/2014, art. 2º"],
+       ["Identificação dos pontos", "obrigatória", "Res. Conj. nº 4/2014, art. 8º"],
+       ["Cabo ao alcance do público", "abaixo de 2,5 m", "critério deste estudo, não de norma"]],
+      [7.8, 4.2, 5.4])
+p("A NBR 15214 (edição 2024) e a GED 0270 da CPFL ainda precisam ser lidas; "
+  "se elas ou uma norma da CERPRO trouxerem valores diferentes, ajuste os "
+  "limites na aba Referencia da planilha.", italic=True, size=9)
 
 doc.add_heading("1.4  Agenda", level=2)
 table(["Período", "O quê"],
-      [["novembro", "Autorização, instrumento, saída piloto, trechos T1 e T2"],
-       ["até meados de dezembro", "Trechos T3 e T4; entrevistas (F4); observação de equipes (F3)"],
-       ["até 20/12", "Enviar planilha/fichas, fotos e documentos da distribuidora"],
-       ["dez. a jan.", "Redação dos capítulos de métodos, resultados e discussão"],
-       ["até 22/02/2027", "Entrega da monografia em PDF no Moodle"]],
+      [["até 02/01/2027", "Piloto de 5 postes; ajustar a ficha"],
+       ["05 a 16/01/2027", "Campo: 100 postes (50 urbanos, 50 rurais); entrevistas (F4); equipes (F3)"],
+       ["janeiro", "Introdução e revisão normativa em paralelo; levantamento de acidentes com a população"],
+       ["até 12/02/2027", "Texto completo para a Profa. Renata"],
+       ["até 22/02/2027", "Entrega da monografia em PDF no Moodle (Aviso da Turma 2025)"]],
       [4.5, 12.9])
 
 page_break()
@@ -271,25 +279,25 @@ page_break()
 # ============================================================ 2 PROTOCOLO ===
 doc.add_heading("2  Protocolo por poste (passo a passo)", level=1)
 for s in [
-    "Dê o código ao poste (T1-01…) e marque o ponto de GPS no celular. "
-    "(Coordenadas ficam só nos seus dados; no TCC aparecem apenas trechos.)",
-    "Classifique o **local do vão seguinte**: rua/avenida, entrada de "
-    "veículos, travessia, rodovia, só pedestres.",
-    "Identifique a **estrutura elétrica**: primário + secundário, só "
-    "primário, só secundário, e se há transformador ou chave no poste.",
-    "**Conte** os cabos de telecom e os **pontos de fixação** (pontos de "
-    "amarração no poste).",
-    "**Meça** a altura do cabo de telecom **mais baixo no meio do vão** e "
-    "a altura do condutor elétrico mais baixo (neutro) e do cabo de telecom "
-    "mais alto **junto ao poste**; a planilha calcula o afastamento.",
-    "Verifique: plaqueta de identificação; sobra de cabo (reserva técnica) "
-    "enrolada no poste; caixa de emenda a menos de 2 m do poste; "
-    "equipamento ativo (fonte, amplificador) no poste; cabo solto, "
-    "pendurado, caído ou abandonado (sem uso aparente); cabo encostando em "
-    "condutor elétrico ou em ferragem; poste danificado ou inclinado.",
-    "Avalie a **obstrução da subida** (baixa / média / alta): espaço livre "
-    "para a escada e para o eletricista passar entre os cabos até a rede.",
-    "Fotografe: poste inteiro, vão, detalhe das irregularidades (F5).",
+    "Dê o código (U1-007…), anote data/hora e o ponto de GPS do celular; "
+    "anote o número operativo e a detentora (plaqueta do poste).",
+    "Identifique o **poste** (material, equipamento: transformador, chave, "
+    "religador, para-raios; esquina/derivação) e a **rede** (MT 13,8 kV nua "
+    "ou compacta; BT multiplexada, nua ou ausente).",
+    "**Conte:** cabos de telecom, pontos de fixação, cabos com plaqueta "
+    "legível (e quais ocupantes), cabos sem identificação, cabos "
+    "aparentemente sem uso; estime se o feixe passa de 50 mm.",
+    "Veja **sobras e caixas:** reserva técnica (ausente, no vão ou presa no "
+    "poste), caixas de emenda/terminação no poste, equipamento ativo no poste.",
+    "**Meça do chão:** altura do cabo de telecom mais alto e do condutor de "
+    "MT mais baixo, no poste (a planilha calcula o afastamento); afastamento "
+    "telecom–BT; menor altura do cabo no vão sobre a via e sobre a calçada.",
+    "**Condição:** cabo em contato com a rede/estrutura, fixação fora da "
+    "faixa de telecom, poste inclinado/trincado/sobrecarregado; cabo ao "
+    "alcance do público (abaixo de 2,5 m); cabo cruzando a via.",
+    "**Risco:** perigo principal, quem fica exposto, severidade e "
+    "probabilidade (1 a 5, pela matriz do PGR); uso do local e movimento.",
+    "Fotografe: geral, topo do poste, plaqueta (F5).",
 ]:
     _runs(doc.add_paragraph(style="List Number"), s)
 p("Tempo estimado: 5 a 8 minutos por poste — cerca de 15 a 20 postes por "
@@ -297,13 +305,14 @@ p("Tempo estimado: 5 a 8 minutos por poste — cerca de 15 a 20 postes por "
 
 doc.add_heading("2.1  Como os resultados serão apresentados (a planilha calcula)", level=2)
 bullets([
-    "% de postes com **pelo menos uma** não conformidade, por trecho e no total;",
-    "% de vãos com cabo **abaixo da altura mínima**, e a menor altura encontrada;",
-    "% de postes com **afastamento telecom–neutro abaixo de 0,60 m**;",
-    "média e máximo de cabos e de pontos de fixação por poste;",
-    "frequência de cada irregularidade (sobra no poste, caixa de emenda, "
-    "cabo caído, sem identificação…);",
-    "relação entre a quantidade de cabos e a obstrução da subida (risco ao eletricista).",
+    "% de postes com **pelo menos uma** não conformidade, com margem de erro "
+    "(IC 95%), no total e por estrato (urbano × rural);",
+    "% de vãos e calçadas com cabo **abaixo da altura mínima**;",
+    "% de postes com afastamento telecom–MT **abaixo de 1,5 m** e com telecom "
+    "**dentro da zona controlada da NR-10** (< 1,38 m);",
+    "frequência de cada irregularidade (sem identificação, sem uso, sobra e "
+    "caixa no poste, feixe > 50 mm, poste com equipamento ou de esquina…);",
+    "distribuição dos postes por classe de risco (baixo a muito alto).",
 ])
 
 page_break()
@@ -318,24 +327,35 @@ field_lines(["Trecho (código T1, T2…)", "Data / horário de início e fim",
              "Postes levantados (do código … ao código …)",
              "Observações gerais do trecho"])
 
-doc.add_heading("F2 — Poste (uma por poste)", level=2)
-field_lines(["Código do poste / GPS anotado?",
-             "Local do vão seguinte (rua-avenida / entrada de veículos / "
-             "travessia / rodovia / só pedestres)",
-             "Estrutura elétrica (prim.+sec. / só prim. / só sec.; trafo ou chave?)",
-             "Nº de cabos de telecom / nº de pontos de fixação",
-             "Altura do cabo de telecom mais baixo no MEIO DO VÃO (m)",
-             "Altura do neutro (condutor elétrico mais baixo) no poste (m)",
-             "Altura do cabo de telecom mais alto no poste (m)",
-             "Plaqueta de identificação em todos os cabos? (S/N/parcial)",
-             "Sobra de cabo enrolada no poste? (S/N)",
-             "Caixa de emenda a menos de 2 m do poste? (S/N)",
-             "Equipamento ativo no poste (fonte, amplificador)? (S/N)",
-             "Cabo solto, pendurado, caído ou abandonado? (descrever)",
-             "Cabo encostando em condutor elétrico/ferragem? (S/N)",
-             "Poste danificado ou inclinado? (S/N)",
-             "Obstrução da subida (baixa / média / alta)",
-             "Nº das fotos"])
+page_break()
+doc.add_heading("F2 — Poste (uma por poste; mesmos campos da planilha)", level=2)
+field_lines(["Código / data e hora / GPS anotado?",
+             "Estrato (urbano/rural) e trecho",
+             "Nº operativo / detentora (CPFL, CERPRO, outra)",
+             "Material (concreto DT / circular / madeira)",
+             "Equipamento (nenhum / trafo / chave / religador / para-raios)",
+             "Rede MT (nua/compacta) · BT (multiplexada/nua/ausente)",
+             "Esquina ou derivação? (S/N)",
+             "Nº de cabos de telecom · nº de pontos ocupados",
+             "Nº com plaqueta legível · ocupantes identificados",
+             "Nº sem identificação · nº aparentemente sem uso",
+             "Feixe acima de 50 mm? (S/N)",
+             "Reserva técnica (ausente / no vão / presa no poste)",
+             "Nº de caixas no poste · equipamento ativo no poste? (S/N)",
+             "Altura do telecom mais alto no poste (m)",
+             "Altura do condutor de MT mais baixo no poste (m)",
+             "Afastamento telecom–BT (m)",
+             "Menor altura do cabo no vão sobre a via (m)",
+             "Menor altura sobre a calçada (m)",
+             "Cabo em contato com a rede/estrutura? (S/N; onde)",
+             "Fixação fora da faixa de telecom? (S/N)",
+             "Poste inclinado/trincado/sobrecarregado? (S/N)",
+             "Cabo ao alcance do público (< 2,5 m)? · cruza a via? (S/N)",
+             "Uso do local · movimento (baixo/médio/alto)",
+             "Perigo principal · quem fica exposto",
+             "Severidade (1–5) · probabilidade (1–5)",
+             "Nº das fotos (geral / topo / plaqueta)",
+             "Observações"])
 
 page_break()
 doc.add_heading("F3 — Observação de equipe de telecom em serviço", level=2)
