@@ -1,0 +1,17 @@
+ITENS_F3 = [
+    ("Área de trabalho isolada para pedestres (cones e fita) sob a escada e o poste", "isolamento"),
+    ("Sinalização para veículos (cones, placas, veículo com pisca-alerta) quando a escada ou o veículo ocupa a via", "sinalizacao"),
+    ("Escada apoiada no POSTE, e não nos cabos ou na cordoalha", "escada_cabos"),
+    ("Escada amarrada ao poste ou estabilizada no pé", "amarracao"),
+    ("Base da escada em piso firme, fora da faixa de rolamento sempre que possível", "base"),
+    ("Escada de material isolante (fibra), sem partes metálicas", "isolante"),
+    ("Pessoa no solo firmando a escada ou controlando o trânsito", "ajudante"),
+    ("Trabalhador conectado (cinturão e talabarte) acima de 2 m, ancorado no poste e não no feixe de cabos", "talabarte"),
+    ("Trabalhador mantendo distância da rede elétrica (fora da faixa da rede)", "distancia"),
+    ("Teste de tensão antes de tocar cabo ou cordoalha existente (se visível)", "teste"),
+    ("Cabo novo lançado sem passar por cima ou por entre a rede elétrica", "lancamento"),
+    ("Ferramentas presas ou içadas por corda; ninguém sob o trabalhador", "ferramentas"),
+    ("Capacete com jugular, luvas e calçado de segurança", "epi"),
+    ("Trabalho suspenso em chuva, vento ou trovoada", "clima"),
+    ("Cabo novo dentro da faixa e com plaqueta; sobra e caixa fora do espaço do eletricista", "cabo_novo"),
+]

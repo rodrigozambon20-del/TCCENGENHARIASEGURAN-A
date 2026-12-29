@@ -17,8 +17,11 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import get_column_letter as L
+get_column_letter = L
 
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from itens_f3 import ITENS_F3
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Planilha_Dados_Fibra.xlsx")
 HEAD = PatternFill("solid", fgColor="16233F")
 INPUT = PatternFill("solid", fgColor="FFF8DC")
@@ -255,17 +258,17 @@ ws.conditional_formatting.add(rng("✓ classe de risco"), FormulaRule(formula=[f
 
 # ------------------------------------------------------------- Equipes ------
 eq = wb.create_sheet("Equipes")
-items = ["Sinalização viária", "Escada apoiada no poste (não nos cabos) e estabilizada",
-         "Escada isolante", "Conectado acima de 2 m", "Pessoa no solo apoiando/controlando trânsito",
-         "Distância da rede elétrica", "Capacete com jugular, luvas, calçado",
-         "Suspensão em chuva/vento", "Cabo novo na faixa e com plaqueta"]
+items = [t for t, _ in ITENS_F3]
+NI = len(items)
+c1, cN = get_column_letter(6), get_column_letter(5 + NI)          # F … último item
 header(eq, ["Data", "Trecho", "Ocupante (letra)", "Nº pessoas", "Atividade"] + items + ["Nº de NC", "Obs."],
-       [11, 12, 9, 8, 18] + [13] * 9 + [8, 30])
+       [11, 12, 9, 8, 18] + [13] * NI + [8, 30])
 for r in range(2, 42):
-    eq.cell(row=r, column=15, value=f'=IF(A{r}="","",COUNTIF(F{r}:N{r},"NC"))')
-paint(eq, 2, 41, 1, 14, INPUT); paint(eq, 2, 41, 16, 16, INPUT); paint(eq, 2, 41, 15, 15, CALC)
-listv(eq, ["C", "NC", "NA"], "F2:N41")
-eq.conditional_formatting.add("F2:N41", FormulaRule(formula=['F2="NC"'], fill=RED))
+    eq.cell(row=r, column=6 + NI, value=f'=IF(A{r}="","",COUNTIF({c1}{r}:{cN}{r},"NC"))')
+paint(eq, 2, 41, 1, 5 + NI, INPUT); paint(eq, 2, 41, 7 + NI, 7 + NI, INPUT); paint(eq, 2, 41, 6 + NI, 6 + NI, CALC)
+listv(eq, ["C", "NC", "NA"], f"{c1}2:{cN}41")
+eq.conditional_formatting.add(f"{c1}2:{cN}41", FormulaRule(formula=[f'{c1}2="NC"'], fill=RED))
+COL_F3 = {k: get_column_letter(6 + i) for i, (_, k) in enumerate(ITENS_F3)}
 
 # --------------------------------------------------------------- Fotos ------
 fo = wb.create_sheet("Fotos")
@@ -346,8 +349,15 @@ for classe in ("Trivial", "Tolerável", "Moderado", "Substancial", "Intolerável
     rows.append((f"Postes com risco {classe.lower()}",
                  [f"={cnt('✓ classe de risco', classe, e)}" for e in (None, "Urbano", "Rural")], None))
 rows.append(("Equipes de telecom observadas", ['=COUNTA(Equipes!A2:A41)', "", ""], None))
-rows.append(("  sem sinalização viária", ['=COUNTIF(Equipes!F2:F41,"NC")', "", ""], None))
-rows.append(("  escada apoiada nos cabos / sem estabilização", ['=COUNTIF(Equipes!G2:G41,"NC")', "", ""], None))
+for lab, k in [("  sem isolamento da área para pedestres", "isolamento"),
+               ("  sem sinalização para veículos", "sinalizacao"),
+               ("  escada apoiada nos cabos ou na cordoalha", "escada_cabos"),
+               ("  escada sem amarração ou estabilização", "amarracao"),
+               ("  sem pessoa no solo", "ajudante"),
+               ("  sem talabarte ancorado no poste", "talabarte"),
+               ("  perto da rede elétrica", "distancia"),
+               ("  cabo lançado por cima ou por entre a rede", "lancamento")]:
+    rows.append((lab, [f'=COUNTIF(Equipes!{COL_F3[k]}2:{COL_F3[k]}41,"NC")', "", ""], None))
 
 NU = f"Referencia!$B${len(REF) - 1}"
 NR = f"Referencia!$B${len(REF)}"

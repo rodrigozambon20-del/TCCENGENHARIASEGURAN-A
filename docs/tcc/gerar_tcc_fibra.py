@@ -1,3 +1,4 @@
+import os, sys
 # -*- coding: utf-8 -*-
 """
 Gera TCC_Fibra_Postes_MODELO.docx: monografia completa do tema registrado
@@ -18,6 +19,8 @@ from tcc_estilo import (Document, WD_ALIGN_PARAGRAPH, set_base_styles, set_margi
                         new_section, page_number_header, update_fields_on_open, _runs,
                         center, blank, body, alineas, ref, pretextual_title, h1, h1_center,
                         h2, h3, list_field, caption, fonte, figura, tabela, COUNTERS)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "campo_fibra"))
+from itens_f3 import ITENS_F3
 from gerar_capitulo_caso import escrever_secao_caso, fixar_larguras
 
 OUT = "TCC_Fibra_Postes_MODELO.docx"
@@ -261,11 +264,11 @@ body(doc, "Três fatores justificam o estudo. Primeiro, o risco é compartilhado
      "infração grave a ocupação de postes sem contrato (Brasil, 2026a). Terceiro, há poucos "
      "levantamentos de campo que meçam, poste a poste, a distância entre os cabos de "
      "telecomunicações e a rede energizada; os estudos disponíveis concentram-se no "
-     "aspecto econômico e regulatório.")
+     "aspecto econômico e regulatório (Martins et al., 2022; Arango; Rosa, 2023).")
 
 h2(doc, "1.3 Estrutura do trabalho")
 body(doc, "O capítulo 2 revisa a regulação do compartilhamento, os requisitos técnicos, os "
-     "riscos para cada grupo exposto e os dados de acidentes. O capítulo 3 descreve o "
+     "riscos para cada grupo exposto, os dados de acidentes e os trabalhos anteriores sobre o tema. O capítulo 3 descreve o "
      "método, passo a passo. O capítulo 4 apresenta e discute os resultados: o estudo de "
      "caso (4.1), o levantamento de campo (4.2) e as medidas de controle propostas (4.3). "
      "O capítulo 5 conclui o trabalho.")
@@ -401,7 +404,7 @@ body(doc, "Além do contato direto, o cabo de telecomunicações pode transferir
      "de uma falta transitória, pode reenergizar repetidamente uma instalação em contato "
      "persistente com a rede, como ocorreu no caso da seção 4.1.")
 
-h2(doc, "2.5 Trabalho em altura em postes congestionados")
+h2(doc, "2.5 Trabalho em altura e na via pública")
 body(doc, "O eletricista sobe no poste por escada ou cesto aéreo e se posiciona com "
      "cinturão e talabarte. A NR-35 exige análise de risco que considere, além da queda, "
      "os riscos adicionais do local, entre eles o elétrico, e permissão de trabalho para "
@@ -410,10 +413,32 @@ body(doc, "O eletricista sobe no poste por escada ou cesto aéreo e se posiciona
      "talabarte não encontra ponto de ancoragem livre, as caixas de emenda e as sobras "
      "enroladas ocupam o espaço de posicionamento e os cabos de terceiros podem estar "
      "energizados por contato com a rede, sem que isso seja visível.")
-body(doc, "O instalador de telecomunicações enfrenta os mesmos riscos sem a formação do "
-     "eletricista. É comum que trabalhe com escada apoiada nos cabos já existentes, no "
-     "meio da via, sem sinalização e sem um ajudante no solo. A queda da escada, o "
-     "atropelamento e o contato com a rede somam-se em uma mesma tarefa.")
+body(doc, "O instalador de telecomunicações enfrenta os mesmos riscos, em geral sem a "
+     "formação do eletricista e muitas vezes como terceirizado pago por instalação. Três "
+     "práticas são comuns e agravam o risco. A primeira é apoiar a escada diretamente nos "
+     "cabos ou na cordoalha já existentes, e não no poste: o cabo cede com o peso, a escada "
+     "desliza lateralmente e, se a cordoalha estiver energizada por contato com a rede, "
+     "como no caso da seção 4.1, o apoio passa a ser também um condutor. A segunda é montar "
+     "a escada no meio da via, sem isolar a área e sem sinalização para os veículos: o "
+     "trabalhador fica exposto a atropelamento, a escada pode ser atingida por um veículo e "
+     "ferramentas ou materiais que caem atingem quem passa por baixo. O Código de Trânsito "
+     "Brasileiro exige permissão prévia do órgão de trânsito para obra que perturbe a "
+     "circulação ou coloque em risco veículos e pedestres e atribui a obrigação de sinalizar "
+     "a quem executa a obra (Brasil, 1997, art. 95). A terceira é trabalhar sozinho, sem "
+     "pessoa no solo para firmar a escada e controlar o trânsito.")
+body(doc, "Outros problemas acompanham essas práticas: escada metálica ou com partes "
+     "metálicas perto da rede; talabarte sem ancoragem ou ancorado no próprio feixe de "
+     "cabos; cabo novo lançado por cima ou por entre os condutores de baixa tensão; "
+     "tracionamento excessivo, que inclina o poste; e trabalho sob chuva, vento ou "
+     "trovoada. A avaliação biomecânica do uso de escada extensível por trabalhadores dos "
+     "setores elétrico e de telecomunicações apontou elevada carga física no manuseio da "
+     "escada (" + P + ": autores], 2015), o que soma fadiga a uma tarefa já exposta a queda.")
+body(doc, "Esses riscos não ficam restritos ao instalador. O cabo mal fixado ou fora da faixa "
+     "permanece no poste e passa a ser condição de risco para o eletricista que sobe depois "
+     "e para a população que circula sob o vão. Por isso o levantamento de campo inclui a "
+     "observação das equipes de telecomunicações em serviço (Apêndice B), e as medidas da "
+     "seção 4.3 tratam a distribuidora como a parte que pode exigir dos ocupantes, em "
+     "contrato, condições mínimas de segurança.")
 
 h2(doc, "2.6 Riscos para a população")
 body(doc, "Para a população, o perigo mais frequente é o cabo baixo, solto ou caído na via. "
@@ -501,6 +526,33 @@ body(doc, "Para este estudo, a implicação é direta. Postes congestionados alo
      "de terceiros, como no caso da seção 4.1, multiplicam os atendimentos de emergência. "
      "Por isso as entrevistas com eletricistas incluem o tempo adicional e as dificuldades "
      "percebidas no trabalho em postes congestionados.")
+
+
+h2(doc, "2.10 Trabalhos anteriores sobre o tema")
+body(doc, "A literatura brasileira sobre o compartilhamento de postes trata sobretudo dos "
+     "aspectos econômicos e regulatórios. Martins et al. (2022), em texto para discussão "
+     "do Ipea, identificaram as principais fontes de conflito entre distribuidoras e "
+     "prestadoras de telecomunicações e recomendaram práticas para melhorar a relação "
+     "entre os setores. Arango e Rosa (2023) propuseram modelos microeconômicos para "
+     "explicar a ocupação clandestina. Esses estudos explicam por que a ocupação irregular "
+     "persiste, mas não medem suas consequências para a segurança.")
+body(doc, "Do lado da segurança, Gusmão (2023), em trabalho de conclusão de curso de "
+     "Engenharia Elétrica, analisou acidentes elétricos e medidas de prevenção à luz da "
+     "NR-10 e incluiu o compartilhamento de postes com redes de telecomunicações entre os "
+     "cenários de exposição. O estudo da carga física no uso de escada extensível por "
+     "trabalhadores dos dois setores (" + P + ": autores], 2015) foi discutido na seção "
+     "2.5. Em artigo sobre a chamada guerra dos postes, " +
+     P + ": autores] (" + P + ": ano]) analisaram a desordem e a sobrecarga do "
+     "cabeamento aéreo urbano e concluíram que o problema exige normatização técnica, "
+     "fiscalização contínua e inspeção sistemática da rede.")
+body(doc, "Há também documentos técnicos de distribuidoras que transferem às ocupantes "
+     "exigências de segurança. As diretrizes da Amazonas Energia (2025) estabelecem regras "
+     "básicas de segurança do trabalho para as empresas de telecomunicações que atuam em "
+     "seus postes. Exigências desse tipo servem de referência para as medidas da seção 4.3.")
+body(doc, "Nas buscas realizadas, não se encontrou estudo que meça em campo, poste a poste, "
+     "os afastamentos e as alturas dos cabos de telecomunicações, compare-os com a "
+     "NBR 15214 e classifique o risco para eletricistas, instaladores e população. Esta é "
+     "a lacuna que o presente trabalho procura preencher.")
 
 # ------------------------------------------------------------------ 3 MÉTODO --
 doc.add_page_break()
@@ -699,8 +751,9 @@ body(doc, P + ": apresentar a distribuição do afastamento telecom–MT (mínim
 
 h3(doc, "4.2.5 Condições de trabalho das equipes de telecomunicações")
 body(doc, P + ": resultado da lista de verificação (Apêndice B) para as equipes "
-     "observadas — quantas sem sinalização, com escada apoiada nos cabos, sem cinturão, sem "
-     "ajudante, perto da rede. Se poucas equipes forem encontradas, dizer isso e tratar os "
+     "observadas — quantas sem isolamento da área ou sinalização viária, com escada "
+     "apoiada nos cabos ou sem amarração, sem talabarte, sem ajudante no solo, perto da rede "
+     "ou lançando cabo por cima da rede. Se poucas equipes forem encontradas, dizer isso e tratar os "
      "resultados como qualitativos.]")
 
 h3(doc, "4.2.6 Percepção dos eletricistas")
@@ -753,6 +806,16 @@ tabela(doc, "Quadro", "Medidas de controle propostas, por nível da hierarquia",
          "verificação de cabo de terceiro energizado antes da subida", "Eletricista"],
         ["Administrativa", "Rotina com o município e o Ministério Público para travessias "
          "de via sem autorização", "População"],
+        ["Administrativa", "Exigir das ocupantes, no contrato e na aprovação do projeto, "
+         "procedimento escrito para trabalho no poste: escada apoiada e amarrada no poste, "
+         "área isolada, sinalização viária conforme o CTB e pessoa no solo", "Instalador, "
+         "população"],
+        ["Administrativa", "Registro pelo eletricista, com foto, de condição insegura de "
+         "terceiro e notificação da ocupante; reincidência como critério para suspender novos "
+         "projetos", "Instalador"],
+        ["Engenharia", "Kit de isolamento e sinalização (cones, fita, placas) em todos os "
+         "veículos das equipes próprias para atendimento à beira da via", "Eletricista, "
+         "população"],
         ["EPI", "Detector de tensão por aproximação e luvas isolantes ao manusear cabos de "
          "terceiros", "Eletricista"]],
        "Elaborado pelo autor.", widths=[2.8, 10.2, 3.0])
@@ -770,7 +833,13 @@ tabela(doc, "Quadro", "Proposta de inclusão no inventário de riscos do PGR",
          "S4 × " + P + ": P conforme campo e entrevistas]"],
         ["Contato com a MT durante manuseio de cabos de telecomunicações fora da faixa",
          "Eletricistas de linha", "Não consta",
-         "S4 × " + P + ": P conforme campo]"]],
+         "S4 × " + P + ": P conforme campo]"],
+        ["Atropelamento ou colisão de veículo durante trabalho em poste à beira da via",
+         "Eletricistas de linha", P + ": conferir no PGR]",
+         "S4 × " + P + ": P conforme campo] (controle: isolamento e sinalização)"],
+        ["Ruptura ou queda de cabo ou cordoalha de terceiro mal fixado durante a subida ou o "
+         "manuseio", "Eletricistas de linha", "Não consta",
+         "S3 × " + P + ": P conforme campo]"]],
        "Elaborado pelo autor com a matriz do PGR da distribuidora.",
        widths=[5.6, 2.8, 3.6, 4.0])
 
@@ -834,6 +903,11 @@ for r in [
     "energia elétrica e prestadoras de serviços de telecomunicações, a ser utilizado nos "
     "processos de resolução de conflitos, e estabelece regras para uso e ocupação dos "
     "Pontos de Fixação. Brasília, DF, 2014.",
+    "AMAZONAS ENERGIA. **Diretrizes básicas de segurança do trabalho para empresas de "
+    "telecomunicações em compartilhamento de postes**. DAP-AP-01/I-01, versão 00. Manaus: "
+    "Amazonas Energia, 2025. Disponível em: https://website.amazonasenergia.com/wp-content/"
+    "uploads/2023/11/Diretrizes-Basicas-de-Seg-do-Trab-Empresas-de-Telec-Comp-de-Postes-00.pdf. "
+    "Acesso em: 29 dez. 2026.",
     "ARANGO, L. G.; ROSA, M. B. **Compartilhamento de postes no Brasil**: dois modelos "
     "microeconômicos para ajudar a entender a ocupação clandestina. Rio de Janeiro: Ipea, "
     "2023. (Texto para Discussão, n. 2840). DOI: 10.38116/td2840.",
@@ -843,6 +917,8 @@ for r in [
     "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 15214**: rede de distribuição de "
     "energia elétrica: compartilhamento de infraestrutura com redes de telecomunicações. "
     "Rio de Janeiro: ABNT, 2024.",
+    "BRASIL. Lei nº 9.503, de 23 de setembro de 1997. Institui o Código de Trânsito "
+    "Brasileiro. **Diário Oficial da União**: seção 1, Brasília, DF, 24 set. 1997.",
     "BRASIL. Lei nº 15.570, de 4 de dezembro de 2026. **Diário Oficial da União**: "
     "seção 1, Brasília, DF, 7 dez. 2026.",
     "BRASIL. Ministério do Trabalho e Emprego. **NR-1**: disposições gerais e "
@@ -856,12 +932,19 @@ for r in [
     "União**: seção 1, Brasília, DF, 1 jun. 2026.",
     "BRASIL. Ministério do Trabalho e Previdência. **NR-35**: trabalho em altura. Redação "
     "dada pela Portaria MTP nº 4.218, de 20 de dezembro de 2022. Brasília, DF: MTP, 2022.",
+    "GUSMÃO, I. L. **Análise de acidentes elétricos e medidas de prevenção sob a "
+    "perspectiva da NR10**. 2023. Trabalho de Conclusão de Curso (Graduação em Engenharia "
+    "Elétrica) – Universidade Federal de Uberlândia, Uberlândia, 2023. Disponível em: "
+    "https://repositorio.ufu.br/handle/123456789/39452. Acesso em: 29 dez. 2026.",
     "INSTITUTE OF ELECTRICAL AND ELECTRONICS ENGINEERS. **IEEE Std 80-2013**: IEEE guide "
     "for safety in AC substation grounding. New York: IEEE, 2013.",
     "MATO GROSSO. Tribunal de Justiça. **Empresa de internet é condenada a indenizar "
     "motociclista que sofreu acidente por fios soltos**. Cuiabá: TJMT, set. 2025. "
     "Disponível em: https://www.tjmt.jus.br/noticias/2025/9/empresa-internet-e-condenada-a-"
     "indenizar-motociclista-que-sofreu-acidente-por-fios-soltos. Acesso em: 29 dez. 2026.",
+    "MARTINS, B. A.; KUBOTA, L. C.; BARROS, L. A. M.; ROSA, M. B. **Avaliação dos "
+    "conflitos do compartilhamento de postes entre os setores de distribuição de energia e "
+    "telecomunicações**. Rio de Janeiro: Ipea, 2022. (Texto para Discussão, n. 2752).",
     "MINAS GERAIS. Tribunal de Justiça. **Acidente com fios de internet soltos gera "
     "indenização**. Belo Horizonte: TJMG, nov. 2025. Disponível em: "
     "https://www.tjmg.jus.br/portal-tjmg/noticias/acidente-com-fios-de-internet-soltos-"
@@ -870,6 +953,12 @@ for r in [
     "**Jornal de Brasília**, Brasília, DF, dez. 2025. Disponível em: "
     "https://jornaldebrasilia.com.br/noticias/brasil/motociclista-morre-apos-se-enrolar-em-"
     "fio-de-poste-na-zona-leste-de-sao-paulo/. Acesso em: 29 dez. 2026.",
+    "" + P + ": autores]. A guerra dos postes: o caos do cabeamento aéreo no Brasil. " +
+    P + ": título do livro]. Ponta Grossa: Atena, " + P + ": ano]. "
+    "DOI: 10.22533/at.ed.823112628011.",
+    P + ": autores]. Avaliação biomecânica do uso da escada extensível por "
+    "trabalhadores dos setores elétrico e de telecomunicações. In: SEMINÁRIO CIENTÍFICO "
+    "DA FACIG, 1., 2015, Manhuaçu. **Anais** [...]. Manhuaçu: FACIG, 2015.",
     "ORGANIZAÇÃO MUNDIAL DA SAÚDE. **CID-11**: Classificação Internacional de Doenças, 11ª "
     "revisão: QD85 burn-out. Genebra: OMS, 2019.",
     "SOUZA, S. F.; CARVALHO, F. M.; ARAÚJO, T. M.; PORTO, L. A. Fatores psicossociais do "
@@ -913,16 +1002,7 @@ doc.add_page_break()
 h1_center(doc, "Apêndice B – Lista de verificação de equipes de telecomunicações")
 tabela(doc, "Quadro", "Itens observados nas equipes de telecomunicações em serviço (F3)",
        ["Nº", "Item observado", "Resultado"],
-       [["1", "Sinalização viária (cones, placas, isolamento) quando a escada ou o veículo "
-         "ocupa a via", "C / NC / NA"],
-        ["2", "Escada apoiada no poste (não nos cabos) e amarrada ou estabilizada", "C / NC / NA"],
-        ["3", "Escada de material isolante, sem partes metálicas", "C / NC / NA"],
-        ["4", "Trabalhador conectado (cinturão e talabarte) acima de 2 m", "C / NC / NA"],
-        ["5", "Pessoa no solo apoiando a escada ou controlando o trânsito", "C / NC / NA"],
-        ["6", "Trabalhador mantendo distância da rede elétrica", "C / NC / NA"],
-        ["7", "Capacete com jugular, luvas e calçado de segurança", "C / NC / NA"],
-        ["8", "Trabalho suspenso em chuva ou vento", "C / NC / NA"],
-        ["9", "Cabo novo instalado dentro da faixa e com plaqueta", "C / NC / NA"]],
+       [[str(i), t, "C / NC / NA"] for i, (t, _) in enumerate(ITENS_F3, 1)],
        "Elaborado pelo autor. C: conforme; NC: não conforme; NA: não se aplica.",
        widths=[1.2, 11.8, 3.0])
 

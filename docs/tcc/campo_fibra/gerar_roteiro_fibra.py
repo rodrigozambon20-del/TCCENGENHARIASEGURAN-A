@@ -19,7 +19,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from itens_f3 import ITENS_F3
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Roteiro_Campo_Fibra.docx")
 NAVY = RGBColor(0x16, 0x23, 0x3F)
 
@@ -384,15 +386,7 @@ p("Preencha só quando encontrar uma equipe trabalhando. Observe de longe; não 
 field_lines(["Data / horário / trecho (código)", "Provedor (letra A, B…) / nº de pessoas",
              "Atividade (instalação, manutenção, retirada de cabo)"])
 table(["#", "Item observado", "Resultado", "Obs."],
-      [["1", "Sinalização viária (cones, placas, isolamento) quando a escada/veículo ocupa a via", "C / NC / NA", ""],
-       ["2", "Escada apoiada no POSTE (não nos cabos) e amarrada/estabilizada", "C / NC / NA", ""],
-       ["3", "Escada de material isolante (fibra), sem partes metálicas", "C / NC / NA", ""],
-       ["4", "Trabalhador conectado (cinturão + talabarte) acima de 2 m", "C / NC / NA", ""],
-       ["5", "Pessoa no solo apoiando a escada / controlando o trânsito", "C / NC / NA", ""],
-       ["6", "Trabalhador mantendo distância da rede elétrica (fora da faixa da rede)", "C / NC / NA", ""],
-       ["7", "Capacete com jugular, luvas, calçado de segurança", "C / NC / NA", ""],
-       ["8", "Trabalho suspenso em chuva/vento", "C / NC / NA", ""],
-       ["9", "Cabo novo instalado dentro da faixa de ocupação e com plaqueta", "C / NC / NA", ""]],
+      [[str(i), t, "C / NC / NA", ""] for i, (t, _) in enumerate(ITENS_F3, 1)],
       [0.8, 11.2, 2.4, 3.0], font=8.5)
 
 doc.add_heading("F4 — Conversa com eletricista da distribuidora (anônima, voluntária)", level=2)
