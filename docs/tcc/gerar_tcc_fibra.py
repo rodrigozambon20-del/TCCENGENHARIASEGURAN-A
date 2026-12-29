@@ -947,9 +947,9 @@ for r in [
     "MARTINS, B. A.; KUBOTA, L. C.; BARROS, L. A. M.; ROSA, M. B. **Avaliação dos "
     "conflitos do compartilhamento de postes entre os setores de distribuição de energia e "
     "telecomunicações**. Rio de Janeiro: Ipea, 2022. (Texto para Discussão, n. 2752).",
-    "MENDONÇA, M. et al. A guerra dos postes: o caos do cabeamento aéreo no Brasil. In: "
-    "" + P + ": organizador(es) e título do livro]. Ponta Grossa: Atena, 2026. cap. 1. "
-    "DOI: 10.22533/at.ed.823112628011.",
+    "MENDONÇA, M. et al. A guerra dos postes: o caos do cabeamento aéreo no Brasil. "
+    "Ponta Grossa: Atena, 2026. Capítulo de livro. DOI: 10.22533/at.ed.823112628011. "
+    "Disponível em: https://doi.org/10.22533/at.ed.823112628011. Acesso em: 29 dez. 2026.",
     "MINAS GERAIS. Tribunal de Justiça. **Acidente com fios de internet soltos gera "
     "indenização**. Belo Horizonte: TJMG, nov. 2025. Disponível em: "
     "https://www.tjmg.jus.br/portal-tjmg/noticias/acidente-com-fios-de-internet-soltos-"
