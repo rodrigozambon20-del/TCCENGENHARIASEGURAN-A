@@ -246,24 +246,36 @@ bullets([
     "campo cada estrato precisa.",
 ])
 
-doc.add_heading("1.3  Valores de referência (conferir antes da redação)", level=2)
-table(["Requisito", "Valor", "Fonte"],
-      [["Altura mínima do cabo no vão — urbano, sobre rua", "5,0 m", "Cemig ND-6.6 (12/2024), Tab. 2"],
-       ["Altura mínima do cabo no vão — rural, com tráfego", "4,5 m", "Cemig ND-6.6, Tab. 2"],
-       ["Altura mínima sobre calçada / via de pedestres", "3,0 m", "plano do TCC; conferir na NBR 15214"],
-       ["Afastamento telecom → MT (até 15 kV)", "1,5 m", "Cemig ND-6.6, Tab. 1"],
-       ["Zona controlada da NR-10 em 13,8 kV (Rc) / zona de risco (Rr)", "1,38 m / 0,38 m", "NR-10, Anexo II"],
-       ["Afastamento telecom → BT", "0,6 m", "Cemig ND-6.6, Tab. 1"],
-       ["Diâmetro máximo do feixe", "50 mm", "Cemig ND-6.6"],
-       ["Reserva técnica e emenda", "fora do poste, a 1,5 m dele", "Cemig ND-6.6; CPFL GED 0270"],
-       ["Telecom em poste com transformador ou de esquina", "não permitido", "Cemig ND-6.6"],
-       ["Pontos de fixação", "no máximo 1 por prestadora em cada poste", "Res. Conj. ANEEL/Anatel nº 4/2014, art. 2º"],
-       ["Identificação dos pontos", "obrigatória", "Res. Conj. nº 4/2014, art. 8º"],
-       ["Cabo ao alcance do público", "abaixo de 2,5 m", "critério deste estudo, não de norma"]],
-      [7.8, 4.2, 5.4])
-p("A NBR 15214 (edição 2024) e a GED 0270 da CPFL ainda precisam ser lidas; "
-  "se elas ou uma norma da CERPRO trouxerem valores diferentes, ajuste os "
-  "limites na aba Referencia da planilha.", italic=True, size=9)
+doc.add_heading("1.3  Base normativa (o que vale na rede da CERPRO)", level=2)
+p("**Segurança do trabalho — Normas Regulamentadoras (valem para todos):**", size=9.5)
+table(["Norma", "O que exige", "Onde entra no estudo"],
+      [["NR-10 (2004, vigente até 31/05/2027)", "Zona de risco 0,38 m e zona controlada 1,38 m em 13,8 kV (Anexo II); "
+        "zona controlada só para trabalhador autorizado; não eletricista na zona livre com instrução (10.8.9)",
+        "Afastamento telecom–MT comparado com 1,38 m; risco do instalador de telecom"],
+       ["Nova NR-10 (Portaria MTE 737/2026, vigência 01/06/2027)", "Trabalho em proximidade com compartilhamento "
+        "de infraestrutura do SEP só por autorizado (10.14.1); análise de risco e instrução (10.14.1.2)",
+        "Marco que vem aí: discussão e recomendações"],
+       ["NR-35 (Portaria MTP 4.218/2022)", "Trabalho acima de 2 m: análise de risco com risco elétrico, "
+        "permissão de trabalho, capacitação e autorização", "Eletricista e instalador que sobem no poste"],
+       ["NR-1 (GRO/PGR)", "Inventário de riscos e plano de ação; nível de risco por severidade × probabilidade",
+        "Classificação de risco por poste e proposta para o PGR da CERPRO"]],
+      [4.6, 7.6, 5.2])
+p("**Ocupação do poste — regulação e normas técnicas** (as NRs não fixam altura de "
+  "cabo nem afastamento entre redes; isso vem daqui):", size=9.5)
+table(["Fonte", "Situação", "Uso no estudo"],
+      [["Norma técnica de compartilhamento da CERPRO", "Não está publicada; pedir à engenharia da CERPRO "
+        "(e os contratos com as ocupantes)", "Se existir, é a referência principal das medições"],
+       ["ABNT NBR 15214 (edição 2024)", "Norma brasileira do compartilhamento; ler na coleção ABNT da faculdade",
+        "Referência das distâncias se a CERPRO não tiver norma própria"],
+       ["Res. Conjunta ANEEL/Anatel nº 4/2014 e REN ANEEL nº 1.044/2022", "Vigentes",
+        "1 ponto por prestadora por poste; identificação; risco corrigido de imediato; ocupação clandestina"],
+       ["Lei nº 15.570/2026", "Vigência em junho/2027", "Marco que vem aí"],
+       ["Cemig ND-6.6 / CPFL GED 0270", "Normas de outras distribuidoras",
+        "Só valores PROVISÓRIOS e de comparação, até ler a NBR 15214 ou a norma da CERPRO"]],
+      [5.2, 6.2, 6.0])
+p("Valores provisórios na planilha (aba Referencia): 5,0 m (rua), 4,5 m (rural), 3,0 m "
+  "(calçada), 1,5 m telecom–MT, 0,6 m telecom–BT. Definitivo: 1,38 m (NR-10).",
+  italic=True, size=9)
 
 doc.add_heading("1.4  Agenda", level=2)
 table(["Período", "O quê"],

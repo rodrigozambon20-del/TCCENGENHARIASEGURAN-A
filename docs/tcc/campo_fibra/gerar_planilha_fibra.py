@@ -7,7 +7,9 @@ As colunas seguem a ficha por poste do documento "TCC SST: ocupação de postes
 por cabos de telecom" (Claude Docs, 29/12/2026), na mesma ordem do cabeçalho
 CSV de lá, e depois vêm as verificações calculadas. Os limites ficam na aba
 Referencia e são editáveis: valores iniciais da Cemig ND-6.6 (12/2024), da
-NR-10 (Anexo II, 13,8 kV) e critérios do próprio estudo.
+NR-10 (Anexo II, 13,8 kV) e critérios do próprio estudo. Os valores de
+altura e afastamento são PROVISÓRIOS (Cemig) até a leitura da norma da CERPRO
+ou da NBR 15214:2024.
 
 Uso:  python3 gerar_planilha_fibra.py      Requer: pip install openpyxl
 """
@@ -85,15 +87,22 @@ for c, w in zip("ABC", (52, 12, 70)):
     ref.column_dimensions[c].width = w
 REF = [
     ("Parâmetro", "Valor", "Fonte / observação"),
-    ("Altura mínima do cabo no vão — urbano, sobre rua (m)", 5.0, "Cemig ND-6.6 (12/2024), Tab. 2; conferir NBR 15214"),
-    ("Altura mínima do cabo no vão — rural, tráfego (m)", 4.5, "Cemig ND-6.6, Tab. 2"),
-    ("Altura mínima sobre calçada / via de pedestres (m)", 3.0, "Valor do plano do TCC; conferir na NBR 15214"),
-    ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5, "Cemig ND-6.6, Tab. 1"),
-    ("Raio da zona controlada da NR-10 em 13,8 kV (m)", 1.38, "NR-10, Anexo II (Rc); zona de risco Rr = 0,38 m"),
-    ("Afastamento mínimo telecom → BT (m)", 0.6, "Cemig ND-6.6, Tab. 1"),
+    ("Altura mínima do cabo no vão — urbano, sobre rua (m)", 5.0,
+     "PROVISÓRIO (Cemig ND-6.6) — trocar pelo valor da norma da CERPRO ou da NBR 15214:2024"),
+    ("Altura mínima do cabo no vão — rural, tráfego (m)", 4.5,
+     "PROVISÓRIO (Cemig ND-6.6) — idem"),
+    ("Altura mínima sobre calçada / via de pedestres (m)", 3.0,
+     "PROVISÓRIO — conferir na NBR 15214:2024 / norma da CERPRO"),
+    ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5,
+     "PROVISÓRIO (Cemig ND-6.6) — idem"),
+    ("Raio da zona controlada da NR-10 em 13,8 kV (m)", 1.38,
+     "NR-10, Anexo II (Rc); zona de risco Rr = 0,38 m — norma regulamentadora, valor definitivo"),
+    ("Afastamento mínimo telecom → BT (m)", 0.6,
+     "PROVISÓRIO (Cemig ND-6.6) — idem"),
     ("Cabo ao alcance do público abaixo de (m)", 2.5, "Critério deste estudo, não de norma"),
-    ("Nível de risco: limite superior de BAIXO", 4, "Ajustar à matriz do PGR da organização (S × P, 1 a 5)"),
-    ("Nível de risco: limite superior de MODERADO", 9, "Ajustar à matriz do PGR"),
+    ("Nível de risco: limite superior de BAIXO", 4,
+     "NR-1 (1.5.4.4.2): ajustar à matriz do PGR da CERPRO (S × P)"),
+    ("Nível de risco: limite superior de MODERADO", 9, "Ajustar à matriz do PGR da CERPRO"),
     ("Nível de risco: limite superior de ALTO", 16, "Acima disso: MUITO ALTO"),
 ]
 for i, row in enumerate(REF, 1):
