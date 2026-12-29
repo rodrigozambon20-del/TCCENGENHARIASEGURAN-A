@@ -94,16 +94,13 @@ REF = [
     ("Altura mínima sobre calçada / via de pedestres (m)", 3.0,
      "PROVISÓRIO — conferir na NBR 15214:2024 / norma da CERPRO"),
     ("Afastamento mínimo telecom → MT até 15 kV (m)", 1.5,
-     "PROVISÓRIO (Cemig ND-6.6) — idem"),
+     "NBR 15214 (exigida no contrato-modelo de compartilhamento da CERPRO); mesmo valor dos "
+     "memoriais de ocupantes aprovados pela CERPRO: 1.500 mm para 1 kV < U ≤ 15 kV"),
     ("Raio da zona controlada da NR-10 em 13,8 kV (m)", 1.38,
      "NR-10, Anexo II (Rc); zona de risco Rr = 0,38 m — norma regulamentadora, valor definitivo"),
     ("Afastamento mínimo telecom → BT (m)", 0.6,
-     "PROVISÓRIO (Cemig ND-6.6) — idem"),
+     "NBR 15214 / memoriais aprovados pela CERPRO: 600 mm para U ≤ 1 kV"),
     ("Cabo ao alcance do público abaixo de (m)", 2.5, "Critério deste estudo, não de norma"),
-    ("Nível de risco: limite superior de BAIXO", 4,
-     "NR-1 (1.5.4.4.2): ajustar à matriz do PGR da CERPRO (S × P)"),
-    ("Nível de risco: limite superior de MODERADO", 9, "Ajustar à matriz do PGR da CERPRO"),
-    ("Nível de risco: limite superior de ALTO", 16, "Acima disso: MUITO ALTO"),
 ]
 for i, row in enumerate(REF, 1):
     for j, v in enumerate(row, 1):
@@ -112,8 +109,42 @@ for i, row in enumerate(REF, 1):
             c.fill = HEAD; c.font = WHITE
 for r in range(2, len(REF) + 1):
     ref.cell(row=r, column=2).fill = INPUT
-R_URB, R_RUR, R_CAL, R_MT, R_ZC, R_BT, R_ALC, R_B, R_M, R_A = (
-    f"Referencia!$B${r}" for r in range(2, 12))
+
+# Matriz 5x5 do PGR da CERPRO (2026-2027, item 3.3, metodologia AIHA/Fundacentro).
+# Linhas: probabilidade 5 (topo) a 1; colunas: severidade 1 a 5.
+PGR = [["Tolerável", "Moderado", "Substancial", "Intolerável", "Intolerável"],   # P5
+       ["Tolerável", "Tolerável", "Moderado", "Substancial", "Intolerável"],     # P4
+       ["Trivial", "Tolerável", "Moderado", "Substancial", "Intolerável"],       # P3
+       ["Trivial", "Tolerável", "Moderado", "Moderado", "Substancial"],          # P2
+       ["Trivial", "Trivial", "Tolerável", "Moderado", "Moderado"]]              # P1
+CORES = {"Trivial": "5BC8F5", "Tolerável": "92D050", "Moderado": "FFE699",
+         "Substancial": "FFC000", "Intolerável": "E06666"}
+M0 = len(REF) + 3
+ref.cell(row=M0, column=1, value="Matriz de risco 5×5 do PGR da CERPRO (item 3.3) — "
+         "probabilidade × severidade; a severidade pesa mais").font = Font(bold=True, color="16233F")
+for j, h in enumerate(["Probabilidade \\ Severidade", "", "1 Leve", "2 Baixa", "3 Moderada",
+                       "4 Alta", "5 Extrema"], 1):
+    c = ref.cell(row=M0 + 1, column=j, value=h or None); c.fill = HEAD; c.font = WHITE
+NOMES_P = {5: "5 Muito provável", 4: "4 Provável", 3: "3 Possível", 2: "2 Pouco provável", 1: "1 Rara"}
+for i, linha in enumerate(PGR):
+    p = 5 - i
+    ref.cell(row=M0 + 2 + i, column=1, value=NOMES_P[p]).border = BOX
+    for j, nivel in enumerate(linha):
+        c = ref.cell(row=M0 + 2 + i, column=3 + j, value=nivel); c.border = BOX
+        c.fill = PatternFill("solid", fgColor=CORES[nivel])
+for col, w in zip("DEFG", (12, 12, 12, 12)):
+    ref.column_dimensions[col].width = w
+MATRIZ = f"Referencia!$C${M0 + 2}:$G${M0 + 6}"
+ref.cell(row=M0 + 8, column=1, value=(
+    "Severidade (PGR, AIHA): 1 lesão leve; 2 lesão/doença séria reversível; 3 crítica irreversível; "
+    "4 incapacitante ou mortal; 5 mortes ou incapacidades múltiplas (> 10 pessoas). "
+    "Probabilidade qualitativa (PGR): 1 controle excelente; 2 controle em conformidade legal; "
+    "3 pequenas deficiências; 4 controle deficiente; 5 controle inexistente."))
+ref.cell(row=M0 + 8, column=1).alignment = Alignment(wrap_text=True, vertical="top")
+ref.merge_cells(start_row=M0 + 8, start_column=1, end_row=M0 + 8, end_column=7)
+ref.row_dimensions[M0 + 8].height = 60
+R_URB, R_RUR, R_CAL, R_MT, R_ZC, R_BT, R_ALC = (
+    f"Referencia!$B${r}" for r in range(2, 9))
 
 # ------------------------------------------------------------- Postes -------
 ws = wb.create_sheet("Postes", 1)
@@ -174,8 +205,8 @@ for r in range(2, LAST + 1):
             f'+({c["cabo_ao_alcance"]}="Sim"))'),
         "✓ poste irregular": f'=IF({C["✓ nº de não conformidades"]}{r}="","",IF({C["✓ nº de não conformidades"]}{r}>0,"Sim","Não"))',
         "✓ classe de risco": (
-            f'=IF({c["nivel_risco"]}="","",IF({c["nivel_risco"]}<={R_B},"Baixo",IF({c["nivel_risco"]}<={R_M},'
-            f'"Moderado",IF({c["nivel_risco"]}<={R_A},"Alto","Muito alto"))))'),
+            f'=IF(OR({c["severidade"]}="",{c["probabilidade"]}=""),"",'
+            f'INDEX({MATRIZ},6-{c["probabilidade"]},{c["severidade"]}))'),
     }
     for name, formula in F.items():
         ws.cell(row=r, column=idx[name], value=formula)
@@ -216,7 +247,7 @@ for k in ("✓ telecom dentro da zona controlada NR-10 (< 1,38 m)", "✓ poste i
     ws.conditional_formatting.add(rng(k), FormulaRule(formula=[f'{col}2="Sim"'], fill=RED))
 col = C["✓ classe de risco"]
 ws.conditional_formatting.add(rng("✓ classe de risco"),
-                              FormulaRule(formula=[f'OR({col}2="Alto",{col}2="Muito alto")'], fill=RED))
+                              FormulaRule(formula=[f'OR({col}2="Substancial",{col}2="Intolerável")'], fill=RED))
 ws.conditional_formatting.add(rng("✓ classe de risco"), FormulaRule(formula=[f'{col}2="Moderado"'], fill=AMBER))
 
 # ------------------------------------------------------------- Equipes ------
@@ -308,7 +339,7 @@ for lab, name, crit in [
     ("% postes danificados, inclinados ou sobrecarregados", "poste_danificado", "Sim"),
 ]:
     rows.append((lab, [f'=IFERROR({cnt(name, crit, e)}/{npost(e)},"")' for e in (None, "Urbano", "Rural")], "pct"))
-for classe in ("Baixo", "Moderado", "Alto", "Muito alto"):
+for classe in ("Trivial", "Tolerável", "Moderado", "Substancial", "Intolerável"):
     rows.append((f"Postes com risco {classe.lower()}",
                  [f"={cnt('✓ classe de risco', classe, e)}" for e in (None, "Urbano", "Rural")], None))
 rows.append(("Equipes de telecom observadas", ['=COUNTA(Equipes!A2:A41)', "", ""], None))

@@ -257,24 +257,27 @@ table(["Norma", "O que exige", "Onde entra no estudo"],
         "Marco que vem aí: discussão e recomendações"],
        ["NR-35 (Portaria MTP 4.218/2022)", "Trabalho acima de 2 m: análise de risco com risco elétrico, "
         "permissão de trabalho, capacitação e autorização", "Eletricista e instalador que sobem no poste"],
-       ["NR-1 (GRO/PGR)", "Inventário de riscos e plano de ação; nível de risco por severidade × probabilidade",
-        "Classificação de risco por poste e proposta para o PGR da CERPRO"]],
+       ["NR-1 (GRO/PGR)", "Inventário de riscos e plano de ação; matriz 5×5 do PGR da CERPRO "
+        "(AIHA/Fundacentro: Trivial a Intolerável)",
+        "Classificação de risco por poste com a mesma matriz do PGR; proposta de revisão do inventário"]],
       [4.6, 7.6, 5.2])
 p("**Ocupação do poste — regulação e normas técnicas** (as NRs não fixam altura de "
   "cabo nem afastamento entre redes; isso vem daqui):", size=9.5)
 table(["Fonte", "Situação", "Uso no estudo"],
-      [["Norma técnica de compartilhamento da CERPRO", "Não está publicada; pedir à engenharia da CERPRO "
-        "(e os contratos com as ocupantes)", "Se existir, é a referência principal das medições"],
-       ["ABNT NBR 15214 (edição 2024)", "Norma brasileira do compartilhamento; ler na coleção ABNT da faculdade",
-        "Referência das distâncias se a CERPRO não tiver norma própria"],
+      [["Contrato-modelo de compartilhamento da CERPRO (2021)", "Não há norma própria: o contrato exige a NBR 15214, "
+        "plaqueta de identificação, adequação em 30 dias e em 24 h quando houver risco ao sistema",
+        "Critérios de conformidade e prazos para a discussão"],
+       ["ABNT NBR 15214", "Distâncias telecom–MT 1,5 m e telecom–BT 0,6 m (iguais às dos memoriais "
+        "aprovados pela CERPRO); conferir a edição 2024 na coleção ABNT da faculdade",
+        "Base das medições de afastamento e altura"],
        ["Res. Conjunta ANEEL/Anatel nº 4/2014 e REN ANEEL nº 1.044/2022", "Vigentes",
         "1 ponto por prestadora por poste; identificação; risco corrigido de imediato; ocupação clandestina"],
        ["Lei nº 15.570/2026", "Vigência em junho/2027", "Marco que vem aí"],
        ["Cemig ND-6.6 / CPFL GED 0270", "Normas de outras distribuidoras",
-        "Só valores PROVISÓRIOS e de comparação, até ler a NBR 15214 ou a norma da CERPRO"]],
+        "Só comparação; alturas do vão ainda provisórias até conferir a NBR 15214:2024"]],
       [5.2, 6.2, 6.0])
-p("Valores provisórios na planilha (aba Referencia): 5,0 m (rua), 4,5 m (rural), 3,0 m "
-  "(calçada), 1,5 m telecom–MT, 0,6 m telecom–BT. Definitivo: 1,38 m (NR-10).",
+p("Na planilha (aba Referencia): 1,5 m telecom–MT e 0,6 m telecom–BT (NBR 15214) e 1,38 m (NR-10) "
+  "são definitivos; 5,0 m (rua), 4,5 m (rural) e 3,0 m (calçada) ainda provisórios.",
   italic=True, size=9)
 
 doc.add_heading("1.4  Agenda", level=2)
