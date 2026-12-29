@@ -432,7 +432,7 @@ body(doc, "Outros problemas acompanham essas práticas: escada metálica ou com 
      "tracionamento excessivo, que inclina o poste; e trabalho sob chuva, vento ou "
      "trovoada. A avaliação biomecânica do uso de escada extensível por trabalhadores dos "
      "setores elétrico e de telecomunicações apontou elevada carga física no manuseio da "
-     "escada (" + P + ": autores], 2015), o que soma fadiga a uma tarefa já exposta a queda.")
+     "escada (Pavel et al., 2015), o que soma fadiga a uma tarefa já exposta a queda.")
 body(doc, "Esses riscos não ficam restritos ao instalador. O cabo mal fixado ou fora da faixa "
      "permanece no poste e passa a ser condição de risco para o eletricista que sobe depois "
      "e para a população que circula sob o vão. Por isso o levantamento de campo inclui a "
@@ -540,9 +540,8 @@ body(doc, "Do lado da segurança, Gusmão (2023), em trabalho de conclusão de c
      "Engenharia Elétrica, analisou acidentes elétricos e medidas de prevenção à luz da "
      "NR-10 e incluiu o compartilhamento de postes com redes de telecomunicações entre os "
      "cenários de exposição. O estudo da carga física no uso de escada extensível por "
-     "trabalhadores dos dois setores (" + P + ": autores], 2015) foi discutido na seção "
-     "2.5. Em artigo sobre a chamada guerra dos postes, " +
-     P + ": autores] (" + P + ": ano]) analisaram a desordem e a sobrecarga do "
+     "trabalhadores dos dois setores (Pavel et al., 2015) foi discutido na seção "
+     "2.5. Em artigo sobre a chamada guerra dos postes, Santos et al. (2026) analisaram a desordem e a sobrecarga do "
      "cabeamento aéreo urbano e concluíram que o problema exige normatização técnica, "
      "fiscalização contínua e inspeção sistemática da rede.")
 body(doc, "Há também documentos técnicos de distribuidoras que transferem às ocupantes "
@@ -953,14 +952,17 @@ for r in [
     "**Jornal de Brasília**, Brasília, DF, dez. 2025. Disponível em: "
     "https://jornaldebrasilia.com.br/noticias/brasil/motociclista-morre-apos-se-enrolar-em-"
     "fio-de-poste-na-zona-leste-de-sao-paulo/. Acesso em: 29 dez. 2026.",
-    "" + P + ": autores]. A guerra dos postes: o caos do cabeamento aéreo no Brasil. " +
-    P + ": título do livro]. Ponta Grossa: Atena, " + P + ": ano]. "
-    "DOI: 10.22533/at.ed.823112628011.",
-    P + ": autores]. Avaliação biomecânica do uso da escada extensível por "
-    "trabalhadores dos setores elétrico e de telecomunicações. In: SEMINÁRIO CIENTÍFICO "
-    "DA FACIG, 1., 2015, Manhuaçu. **Anais** [...]. Manhuaçu: FACIG, 2015.",
     "ORGANIZAÇÃO MUNDIAL DA SAÚDE. **CID-11**: Classificação Internacional de Doenças, 11ª "
     "revisão: QD85 burn-out. Genebra: OMS, 2019.",
+    "PAVEL, V. G.; SCHETTINO, S.; MINETTE, L. J.; RIBEIRO, R. N. Avaliação biomecânica "
+    "do uso da escada extensível por trabalhadores dos setores elétrico e de "
+    "telecomunicações. In: SEMINÁRIO CIENTÍFICO DA FACIG, 1., 2015, Manhuaçu. **Anais** "
+    "[...]. Manhuaçu: FACIG, 2015. Disponível em: https://pensaracademico.unifacig.edu.br/"
+    "index.php/semiariocientifico/article/download/246/220/964. Acesso em: 29 dez. 2026.",
+    "SANTOS, E. A. F.; GONGORA, V. L.; BUZZACCHERO, L. F. S.; PASCHOALINO, C. A. A "
+    "guerra dos postes: o caos do cabeamento aéreo no Brasil. In: " + P + ": título do livro, "
+    "conferir na página do DOI]. Ponta Grossa: Atena, 2026. DOI: "
+    "10.22533/at.ed.823112628011.",
     "SOUZA, S. F.; CARVALHO, F. M.; ARAÚJO, T. M.; PORTO, L. A. Fatores psicossociais do "
     "trabalho e transtornos mentais comuns em eletricitários. **Revista de Saúde "
     "Pública**, São Paulo, v. 44, n. 4, p. 710-717, 2010.",
