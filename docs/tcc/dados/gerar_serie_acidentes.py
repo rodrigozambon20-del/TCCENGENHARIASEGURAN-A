@@ -23,7 +23,7 @@ from openpyxl import Workbook
 from openpyxl.chart import LineChart, BarChart, Reference
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-OUT = "Serie_Acidentes_2016_2025.xlsx"
+OUT = "Serie_Acidentes_Brasil_SP_2016_2025.xlsx"
 URL = ("https://dadosabertos.aneel.gov.br/dataset/65e3b443-aadf-4d7c-bc61-827101cca4a7/"
        "resource/ebe17185-a400-4f7a-a680-87c7d67f43dc/download/seguranca-trabalho-instalacoes.csv")
 ANOS = list(range(2016, 2026))
@@ -33,6 +33,26 @@ CAUSAS = {"ANT": "Antena de TV", "CFE": "Cabo energizado no solo ou falha de equ
           "GUI": "Operação de guindaste", "OUT": "Outros", "PIP": "Pipa",
           "POD": "Poda de árvore", "PST": "Abalroamento de poste/instalações",
           "TVC": "Serviços de TV a cabo e telefonia"}
+
+# Distribuidoras que atendem SP. Como a base de segurança não informa o estado,
+# a lista vem da base INDGER (dados comerciais, nov/2026: consumidores por
+# município IBGE 35xxxxx) mais as distribuidoras paulistas incorporadas em
+# 2017-2018 (que só aparecem na base até 2017).
+SP = {
+    "61695227000193": ("Enel SP (Eletropaulo)", 1.00), "33050196000188": ("CPFL Paulista", 1.00),
+    "02328280000197": ("Neoenergia Elektro", 0.97), "02302100000106": ("EDP SP", 1.00),
+    "04172213000151": ("CPFL Piratininga", 1.00), "07282377000120": ("Energisa Sul-Sudeste", 0.82),
+    "53859112000169": ("CPFL Santa Cruz (ex-Jaguari)", 0.91),
+    "49313653000110": ("Cetril", 1.0), "52777034000190": ("Cemirim", 1.0), "50235449000107": ("Cerim", 1.0),
+    "46598678000119": ("Cerrp", 1.0), "60196987000193": ("Cedrap", 1.0), "57384943000182": ("Ceris", 1.0),
+    "50105865000190": ("Cedri", 1.0), "53176038000186": ("Cernhe", 1.0), "55188502000180": ("Cervam", 1.0),
+    "49606312000132": ("Ceripa", 1.0), "52548732000114": ("Cermc", 1.0), "44560381000139": ("Cerpro", 1.0),
+    # incorporadas (dados até 2017)
+    "61015582000174": ("CPFL Leste Paulista", 1.0), "52503802000118": ("CPFL Mococa", 1.0),
+    "61116265000144": ("CPFL Santa Cruz (antiga)", 1.0), "60855608000120": ("CPFL Sul Paulista", 1.0),
+    "07297359000111": ("EDEVP (Vale Paranapanema)", 1.0), "60942281000123": ("EEB (Bragantina)", 1.0),
+    "61416244000144": ("CNEE (Nacional)", 1.0),
+}
 
 HEAD = PatternFill("solid", fgColor="16233F")
 NOTE = PatternFill("solid", fgColor="FFF8DC")
@@ -54,13 +74,16 @@ def carregar_aneel():
         texto = r.read().decode("utf-8")
     soma = collections.defaultdict(float)
     cerpro = collections.defaultdict(float)
+    sp = collections.defaultdict(float)
     for row in csv.DictReader(io.StringIO(texto), delimiter=";"):
         k = (row["SigIndicador"], int(row["AnoIndice"]))
         v = num(row["VlrIndiceEnviado"])
         soma[k] += v
         if row["SigAgente"] == "CERPRO":
             cerpro[k] += v
-    return soma, cerpro
+        if row["NumCNPJ"].zfill(14) in SP:
+            sp[k] += v
+    return soma, cerpro, sp
 
 
 def terceiros(store, ano, pref, sem_abalroamento=False):
@@ -100,7 +123,7 @@ def nota(ws, r, texto):
     ws.row_dimensions[r].height = 15 * (1 + len(texto) // 120)
 
 
-soma, cer = carregar_aneel()
+soma, cer, sp = carregar_aneel()
 wb = Workbook()
 
 # ----------------------------------------------------------------- Brasil --
@@ -127,6 +150,38 @@ ch.add_data(Reference(ws, min_col=5, min_row=2, max_row=2 + len(ANOS)), titles_f
 ch.set_categories(Reference(ws, min_col=1, min_row=3, max_row=2 + len(ANOS)))
 ws.add_chart(ch, "J2")
 
+# ------------------------------------------------------------ Brasil x SP --
+ws = wb.create_sheet("Brasil x SP")
+linhas = []
+for a in ANOS:
+    ab, mb = terceiros(soma, a, "NACTER", True), terceiros(soma, a, "NMOTER", True)
+    asp, msp = terceiros(sp, a, "NACTER", True), terceiros(sp, a, "NMOTER", True)
+    linhas.append([a, int(ab), int(mb), int(asp), int(msp), round(asp / ab, 3) if ab else None,
+                   int(mortes_trabalhadores(soma, a)), int(mortes_trabalhadores(sp, a))])
+fim = tabela(ws, 1, "Acidentes e mortes de terceiros envolvendo a rede elétrica — Brasil e São Paulo (ANEEL)",
+             ["Ano", "Brasil — acidentes", "Brasil — mortes", "SP — acidentes", "SP — mortes",
+              "Participação de SP nos acidentes", "Brasil — mortes de trabalhadores",
+              "SP — mortes de trabalhadores"],
+             linhas, [8, 13, 13, 13, 13, 15, 16, 16])
+for i in range(len(ANOS)):
+    ws.cell(row=3 + i, column=6).number_format = "0.0%"
+tot = fim
+ws.cell(row=tot, column=1, value="Total 10 anos").font = Font(bold=True)
+for col in (2, 3, 4, 5, 7, 8):
+    L = chr(64 + col)
+    c = ws.cell(row=tot, column=col, value=f"=SUM({L}3:{L}{tot - 1})"); c.font = Font(bold=True)
+c = ws.cell(row=tot, column=6, value=f"=D{tot}/B{tot}"); c.number_format = "0.0%"; c.font = Font(bold=True)
+nota(ws, tot + 2, "Sem 'abalroamento de poste' a partir de 2022, para a série ficar comparável (ver aba "
+     "Brasil). SP = soma das distribuidoras que atendem o estado (aba Distribuidoras SP). Elektro (97% "
+     "dos consumidores em SP), CPFL Santa Cruz (91%) e Energisa Sul-Sudeste (82%) também atendem partes "
+     "de MS, PR e MG e foram somadas por inteiro: o valor de SP fica levemente superestimado. Referência: "
+     "SP tem cerca de 23 milhões das ~95 milhões de unidades consumidoras do país (~24%).")
+ch = LineChart(); ch.title = "Mortes de terceiros: Brasil e SP"; ch.height = 7.5; ch.width = 16
+ch.add_data(Reference(ws, min_col=3, min_row=2, max_row=2 + len(ANOS)), titles_from_data=True)
+ch.add_data(Reference(ws, min_col=5, min_row=2, max_row=2 + len(ANOS)), titles_from_data=True)
+ch.set_categories(Reference(ws, min_col=1, min_row=3, max_row=2 + len(ANOS)))
+ws.add_chart(ch, "J2")
+
 # ------------------------------------------------------------- Por causa --
 ws = wb.create_sheet("Por causa (2022-2025)")
 anos_c = [2022, 2023, 2024, 2025]
@@ -141,6 +196,20 @@ nota(ws, fim + 1, "Destaque para o tema do TCC: 'Serviços de TV a cabo e telefo
      "telecom junto à rede) e 'Cabo energizado no solo'. A abertura por causa só existe a partir de "
      "2022. A ANEEL não tem categoria para acidente de trânsito com cabo de telecom baixo (cabo sem "
      "energia), que precisa de outra fonte (notícias, Corpo de Bombeiros, prefeitura).")
+
+r0 = fim + 4
+linhas = []
+for c, nome in sorted(CAUSAS.items(), key=lambda kv: kv[1]):
+    linhas.append([nome] + [int(sp[("NACTER" + c, a)]) for a in anos_c]
+                  + [int(sp[("NMOTER" + c, a)]) for a in anos_c])
+fim = tabela(ws, r0, "Acidentes e mortes de terceiros por causa — São Paulo, ANEEL",
+             ["Causa"] + [f"Acidentes {a}" for a in anos_c] + [f"Mortes {a}" for a in anos_c], linhas)
+
+# ----------------------------------------------------- Distribuidoras SP --
+ws = wb.create_sheet("Distribuidoras SP")
+tabela(ws, 1, "Distribuidoras somadas no recorte de São Paulo",
+       ["CNPJ", "Distribuidora", "Fração dos consumidores em SP (nov/2026)"],
+       [[k, v[0], v[1]] for k, v in SP.items()], [18, 34, 20])
 
 # ----------------------------------------------------------------- CERPRO --
 ws = wb.create_sheet("CERPRO")
@@ -181,6 +250,8 @@ nota(ws, fim + 1, "Abradee: só distribuidoras associadas; a própria Abradee in
 # ------------------------------------------------------------------ Fontes --
 ws = wb.create_sheet("Fontes")
 fontes = [
+    ("ANEEL — INDGER, dados comerciais (consumidores por município; usado para definir as distribuidoras de SP)",
+     "https://dadosabertos.aneel.gov.br/dataset/indger-indicadores-gerenciais-da-distribuicao"),
     ("ANEEL — Segurança do Trabalho e das Instalações (dados abertos, gerado em 05/12/2026)",
      "https://dadosabertos.aneel.gov.br/dataset/seguranca-do-trabalho-e-das-instalacoes"),
     ("Abradee 2016 (773 acidentes, 240 mortes) — Agência Brasil, jul/2017",
