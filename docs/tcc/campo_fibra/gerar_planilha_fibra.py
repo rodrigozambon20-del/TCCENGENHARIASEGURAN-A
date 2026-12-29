@@ -63,8 +63,8 @@ for i, t in enumerate([
     "PLANILHA DE CAMPO — OCUPAÇÃO DE POSTES POR CABOS DE TELECOMUNICAÇÕES (v2)",
     "",
     "Células AMARELAS = você preenche. Células AZUIS = calculadas (não editar).",
-    "Uma linha por poste. Código do sorteio: U-01 a U-50, R-01 a R-50; reservas UR-01…, RR-01….",
-    "Amostra: 100 postes sorteados do cadastro (50 urbanos, 50 rurais) — ver Sorteio_100_Postes.xlsx. O total 'Geral' é ponderado pelo tamanho de cada estrato no cadastro.",
+    "Uma linha por poste. Código do sorteio: U-01 a U-30, R-01 a R-30; reservas UR-01…, RR-01….",
+    "Amostra: 60 postes sorteados do cadastro (30 urbanos, 30 rurais) — ver Sorteio_60_Postes.xlsx. O total 'Geral' é ponderado pelo tamanho de cada estrato no cadastro.",
     "Tudo medido do chão: medidor laser de altura de cabos ou trena laser. Nunca tocar em cabo ou poste.",
     "",
     "Postes      — a ficha completa (mesmos campos e ordem do cabeçalho CSV do documento do TCC),",
@@ -102,7 +102,7 @@ REF = [
      "NBR 15214 / memoriais aprovados pela CERPRO: 600 mm para U ≤ 1 kV"),
     ("Cabo ao alcance do público abaixo de (m)", 2.5, "Critério deste estudo, não de norma"),
     ("Postes ocupados no cadastro — estrato urbano", 539,
-     "Cadastro dez/2026; núcleos compactos (ver Sorteio_100_Postes.xlsx, aba Método)"),
+     "Cadastro dez/2026; núcleos compactos (ver Sorteio_60_Postes.xlsx, aba Método)"),
     ("Postes ocupados no cadastro — estrato rural", 961, "Cadastro dez/2026; demais postes"),
 ]
 for i, row in enumerate(REF, 1):

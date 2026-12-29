@@ -157,7 +157,7 @@ bullets([
     "planilha direto no celular), a **F3** sempre que encontrar uma equipe "
     "trabalhando no poste, a **F4** uma por eletricista entrevistado, a **F5** "
     "acompanha todo o estudo.",
-    "**Códigos:** os do sorteio (U-01 a U-50 urbanos, R-01 a R-50 rurais; "
+    "**Códigos:** os do sorteio (U-01 a U-30 urbanos, R-01 a R-30 rurais; "
     "reservas UR-01…, RR-01…); eletricistas por E1, E2…; ocupantes "
     "por letra (Ocupante A, B…) no TCC. Nomes, números operativos e "
     "coordenadas ficam só nos seus dados.",
@@ -207,7 +207,7 @@ table(["#", "Tarefa", "Quando", "Feito"],
              "notificações de irregularidade, registros de ocorrências "
              "envolvendo cabos de telecom", "antes da 1ª saída", "☐"],
        ["3", "Conseguir o instrumento de medição de altura (ver 1.1)", "antes da 1ª saída", "☐"],
-       ["4", "Imprimir/baixar no celular a lista do sorteio (Sorteio_100_Postes.xlsx) e o mapa (ver 1.2)", "antes da 1ª saída", "☐"],
+       ["4", "Imprimir/baixar no celular a lista do sorteio (Sorteio_60_Postes.xlsx) e o mapa (ver 1.2)", "antes da 1ª saída", "☐"],
        ["5", "Imprimir fichas; colete refletivo, prancheta, trena comum "
              "(para distâncias no chão), celular carregado com GPS", "véspera", "☐"],
        ["6", "Piloto: 5 postes FORA da lista sorteada (ex.: reservas não usadas ou postes vizinhos), marcando o tempo de cada ficha", "até 02/01/2027", "☐"],
@@ -237,11 +237,11 @@ p("**Onde medir:** a altura que conta é a do **ponto mais baixo do cabo**, "
 
 doc.add_heading("1.2  Amostra", level=2)
 bullets([
-    "**100 postes já sorteados do cadastro de 1.500 postes ocupados** "
-    "(arquivo Sorteio_100_Postes.xlsx, com link do mapa de cada poste): 50 no "
+    "**60 postes já sorteados do cadastro de 1.500 postes ocupados** "
+    "(arquivo Sorteio_60_Postes.xlsx, com link do mapa de cada poste): 30 no "
     "estrato urbano (539 postes em 8 núcleos compactos) e 50 no rural (961 postes "
-    "ao longo das estradas). Margem (IC 95%): cerca de ±13 pontos em cada "
-    "estrato e ±10 no total ponderado.",
+    "ao longo das estradas). Margem (IC 95%): cerca de ±17 pontos em cada "
+    "estrato e ±13 no total ponderado. Cerca de 3 a 4 manhãs de campo.",
     "Siga a **ordem da rota** da lista. **Não troque poste por outro “mais "
     "interessante”.** Só substitua se o poste não existir, não tiver cabo de "
     "telecom, estiver inacessível ou inseguro: anote o motivo e use a próxima "
@@ -288,7 +288,7 @@ p("Na planilha (aba Referencia): 1,5 m telecom–MT e 0,6 m telecom–BT (NBR 15
 doc.add_heading("1.4  Agenda", level=2)
 table(["Período", "O quê"],
       [["até 02/01/2027", "Piloto de 5 postes; ajustar a ficha"],
-       ["05 a 16/01/2027", "Campo: 100 postes (50 urbanos, 50 rurais); entrevistas (F4); equipes (F3)"],
+       ["05 a 16/01/2027", "Campo: 60 postes (30 urbanos, 30 rurais); entrevistas (F4); equipes (F3)"],
        ["janeiro", "Introdução e revisão normativa em paralelo; levantamento de acidentes com a população"],
        ["até 12/02/2027", "Texto completo para a Profa. Renata"],
        ["até 22/02/2027", "Entrega da monografia em PDF no Moodle (Aviso da Turma 2025)"]],

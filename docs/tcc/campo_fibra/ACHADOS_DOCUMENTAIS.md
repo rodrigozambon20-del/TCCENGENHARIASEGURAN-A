@@ -144,7 +144,7 @@ contrato com a distribuidora.
 ## Sorteio da amostra (29/12/2026)
 
 `gerar_sorteio_postes.py` sobre o cadastro: estrato urbano = 8 núcleos
-compactos (539 postes), rural = 961 postes; 50 + 50 sorteados (semente
-20270105) e 10 reservas por estrato. Margem IC 95%: ±13,2 (U), ±13,5 (R),
-±9,9 no total ponderado. A lista com coordenadas (Sorteio_100_Postes.xlsx)
+compactos (539 postes), rural = 961 postes; 30 + 30 sorteados (semente
+20270105) e 10 reservas por estrato. Margem IC 95%: ±17,4 (U), ±17,6 (R),
+±12,9 no total ponderado (reduzido de 100 para 60 postes em 29/12). A lista com coordenadas (Sorteio_60_Postes.xlsx)
 fica fora do repositório.

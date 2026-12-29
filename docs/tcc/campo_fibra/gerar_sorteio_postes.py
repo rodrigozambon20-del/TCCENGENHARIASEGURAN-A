@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Sorteia os 100 postes do levantamento de campo a partir do cadastro de postes
+Sorteia os 60 postes do levantamento de campo a partir do cadastro de postes
 ocupados (planilha "Postes - tensão e ocupação", aba Postes, a partir da linha 9:
 Ponto MIG | Latitude | Longitude | Nº de empresas | Ocupação clandestina?).
 
@@ -8,7 +8,7 @@ Estratos (sem limite oficial de perímetro urbano no cadastro):
   URBANO = núcleo compacto: poste com >= 12 postes ocupados num raio de 200 m,
            ligado a outros assim a menos de 150 m, em grupo de >= 20 postes;
   RURAL  = demais (linhas ao longo de estradas).
-Amostra aleatória simples em cada estrato (50 + 50) e 10 reservas por estrato,
+Amostra aleatória simples em cada estrato (30 + 30) e 10 reservas por estrato,
 semente fixa (reprodutível). Lista ordenada por rota (vizinho mais próximo).
 
 As coordenadas identificam a rede: a saída NÃO vai para o repositório.
@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 SEMENTE = 20270105          # 1º dia de campo
-N_AMOSTRA, N_RESERVA = 50, 10
+N_AMOSTRA, N_RESERVA = 30, 10
 RAIO_DENS, MIN_VIZ, LIGA, MIN_GRUPO = 200, 12, 150, 20
 
 entrada, saida = sys.argv[1], sys.argv[2]
@@ -160,7 +160,7 @@ met["A1"].font = Font(bold=True, size=12); met.column_dimensions["A"].width = 14
 for c in met["A"]:
     c.alignment = Alignment(wrap_text=True)
 out.move_sheet("Método", offset=-3)
-arq = os.path.join(saida, "Sorteio_100_Postes.xlsx")
+arq = os.path.join(saida, "Sorteio_60_Postes.xlsx")
 out.save(arq)
 
 # ------------------------------------------------------------------- mapa ---
@@ -171,7 +171,7 @@ for est, cor in (("Rural", "#9ae6b4"), ("Urbano", "#fbd38d")):
 for est, cor in (("Rural", "#276749"), ("Urbano", "#c05621")):
     am = sorteio[est][1]
     ax.scatter([p["x"] for p in am], [p["y"] for p in am], s=26, c=cor, edgecolors="black",
-               linewidths=.4, label=f"{est} — sorteados (50)", zorder=3)
+               linewidths=.4, label=f"{est} — sorteados ({N_AMOSTRA})", zorder=3)
 for k in nucleos:
     pts = [P[i] for i in range(n) if grupo[i] == k]
     ax.annotate(nome_nucleo[k], (sum(p["x"] for p in pts) / len(pts), sum(p["y"] for p in pts) / len(pts)),

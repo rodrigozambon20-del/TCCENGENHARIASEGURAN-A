@@ -118,7 +118,7 @@ body(doc, "A expansão das redes de fibra óptica multiplicou os cabos de teleco
      "irregular para os eletricistas da distribuidora, para os instaladores de "
      "telecomunicações e para a população, em uma rede de distribuição de 11,9 kV do "
      "interior do Estado de São Paulo. O método combinou análise documental, um estudo de "
-     "caso e um levantamento de campo em 100 postes, 50 urbanos e 50 rurais, com medição "
+     "caso e um levantamento de campo em 60 postes, 30 urbanos e 30 rurais, com medição "
      "da altura dos cabos ao solo e do afastamento até a rede elétrica, observação de "
      "equipes e entrevistas com eletricistas. Os riscos foram classificados com a matriz "
      "do Programa de Gerenciamento de Riscos da própria distribuidora. No estudo de caso, "
@@ -516,7 +516,7 @@ tabela(doc, "Quadro", "Etapas do estudo",
          "anonimizados", "out.–dez. 2026"],
         ["2. Estudo de caso", "Reconstrução e análise do cruzamento irregular sob a MT "
          "(2025)", "Registros do religador, relatório técnico, fotografias", "dez. 2026"],
-        ["3. Levantamento de campo", "100 postes sorteados do cadastro (50 urbanos, 50 "
+        ["3. Levantamento de campo", "60 postes sorteados do cadastro (30 urbanos, 30 "
          "rurais): medições, contagens e condições", "Fichas F1, F2 e F5; planilha; " + P + ": instrumento]",
          "piloto até 02/01/2027; campo 05–16/01/2027"],
         ["4. Equipes e entrevistas", "Observação de equipes de telecomunicações; conversa "
@@ -559,12 +559,12 @@ body(doc, "**Amostra.** A base de amostragem foi o cadastro dos 1.500 postes ocu
      "ocupados num raio de 200 m, ligados entre si a menos de 150 m, em núcleos de pelo "
      "menos 20 postes. Resultaram 8 núcleos urbanos, com 539 postes, e um estrato rural "
      "com os 961 postes restantes, dispostos ao longo das estradas. Em cada estrato "
-     "sortearam-se 50 postes por amostragem aleatória simples, com semente fixa, e 10 "
+     "sortearam-se 30 postes por amostragem aleatória simples, com semente fixa, e 10 "
      "reservas, usadas apenas quando o poste sorteado não existia, não tinha cabo de "
      "telecomunicações ou estava inacessível. A amostra reproduz a distribuição do cadastro "
-     "por número de empresas no poste. Com 50 postes por estrato e correção para população "
-     "finita, uma proporção é estimada com margem de cerca de ±13 pontos percentuais (IC "
-     "95%) em cada estrato e de ±10 pontos no total, calculado com a ponderação de cada "
+     "por número de empresas no poste. Com 30 postes por estrato e correção para população "
+     "finita, uma proporção é estimada com margem de cerca de ±17 pontos percentuais (IC "
+     "95%) em cada estrato e de ±13 pontos no total, calculado com a ponderação de cada "
      "estrato pelo seu peso no cadastro (36% urbano e 64% rural). " + P + ": número de "
      "reservas usadas e motivos.]")
 body(doc, "**Instrumento.** " + P + ": tipo, modelo e precisão do instrumento de medição de "
@@ -658,7 +658,7 @@ body(doc, "A Tabela " + str(prox("Tabela")) + " caracteriza os postes levantados
      "médio de cabos por poste e diferença entre urbano e rural.]")
 V = P + "]"
 tabela(doc, "Tabela", "Caracterização dos postes levantados",
-       ["Característica", "Urbano (n = 50)", "Rural (n = 50)", "Total (n = 100)"],
+       ["Característica", "Urbano (n = 30)", "Rural (n = 30)", "Total (n = 60)"],
        [["Postes com equipamento (trafo, chave, religador)", V, V, V],
         ["Rede MT nua / compacta", V, V, V],
         ["Cabos de telecom por poste (média; máximo)", V, V, V],
@@ -775,8 +775,8 @@ tabela(doc, "Quadro", "Proposta de inclusão no inventário de riscos do PGR",
        widths=[5.6, 2.8, 3.6, 4.0])
 
 h2(doc, "4.4 LIMITAÇÕES")
-body(doc, "O estudo cobre uma única distribuidora e uma amostra de 100 postes, o que "
-     "permite estimar proporções com margem de cerca de dez pontos percentuais, mas não "
+body(doc, "O estudo cobre uma única distribuidora e uma amostra de 60 postes, o que "
+     "permite estimar proporções com margem de cerca de 13 pontos percentuais, mas não "
      "detectar irregularidades raras. O estrato urbano foi definido pela densidade de "
      "postes ocupados, e não pelo perímetro urbano oficial, e o cadastro tinha 405 registros "
      "em conferência. As medições feitas do solo têm a imprecisão do "

@@ -42,7 +42,7 @@ def escrever_secao_caso(doc):
          "analisa um caso real, ocorrido em 2025 na rede da distribuidora estudada, em que "
          "a instalação irregular de um cabo de telecomunicações provocou sucessivos "
          "curtos-circuitos na rede de média tensão. A segunda (seção 4.2) apresenta o "
-         "levantamento de campo de 100 postes. Em ambas, os resultados são discutidos à luz "
+         "levantamento de campo de 60 postes. Em ambas, os resultados são discutidos à luz "
          "da regulação do compartilhamento, das normas técnicas e das Normas "
          "Regulamentadoras.")
 
