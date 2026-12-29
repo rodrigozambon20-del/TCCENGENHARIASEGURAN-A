@@ -18,7 +18,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import get_column_letter as L
 
-OUT = "Planilha_Dados_Fibra.xlsx"
+import os
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Planilha_Dados_Fibra.xlsx")
 HEAD = PatternFill("solid", fgColor="16233F")
 INPUT = PatternFill("solid", fgColor="FFF8DC")
 CALC = PatternFill("solid", fgColor="E8EEF6")
@@ -62,8 +63,8 @@ for i, t in enumerate([
     "PLANILHA DE CAMPO — OCUPAÇÃO DE POSTES POR CABOS DE TELECOMUNICAÇÕES (v2)",
     "",
     "Células AMARELAS = você preenche. Células AZUIS = calculadas (não editar).",
-    "Uma linha por poste. Código: estrato + trecho + nº (U1-007, R2-013).",
-    "Amostra planejada: 100 postes (50 urbanos, 50 rurais), sistemática dentro de 2 a 3 trechos por estrato.",
+    "Uma linha por poste. Código do sorteio: U-01 a U-50, R-01 a R-50; reservas UR-01…, RR-01….",
+    "Amostra: 100 postes sorteados do cadastro (50 urbanos, 50 rurais) — ver Sorteio_100_Postes.xlsx. O total 'Geral' é ponderado pelo tamanho de cada estrato no cadastro.",
     "Tudo medido do chão: medidor laser de altura de cabos ou trena laser. Nunca tocar em cabo ou poste.",
     "",
     "Postes      — a ficha completa (mesmos campos e ordem do cabeçalho CSV do documento do TCC),",
@@ -100,6 +101,9 @@ REF = [
     ("Afastamento mínimo telecom → BT (m)", 0.6,
      "NBR 15214 / memoriais aprovados pela CERPRO: 600 mm para U ≤ 1 kV"),
     ("Cabo ao alcance do público abaixo de (m)", 2.5, "Critério deste estudo, não de norma"),
+    ("Postes ocupados no cadastro — estrato urbano", 539,
+     "Cadastro dez/2026; núcleos compactos (ver Sorteio_100_Postes.xlsx, aba Método)"),
+    ("Postes ocupados no cadastro — estrato rural", 961, "Cadastro dez/2026; demais postes"),
 ]
 for i, row in enumerate(REF, 1):
     for j, v in enumerate(row, 1):
@@ -345,16 +349,24 @@ rows.append(("Equipes de telecom observadas", ['=COUNTA(Equipes!A2:A41)', "", ""
 rows.append(("  sem sinalização viária", ['=COUNTIF(Equipes!F2:F41,"NC")', "", ""], None))
 rows.append(("  escada apoiada nos cabos / sem estabilização", ['=COUNTIF(Equipes!G2:G41,"NC")', "", ""], None))
 
+NU = f"Referencia!$B${len(REF) - 1}"
+NR = f"Referencia!$B${len(REF)}"
+WU, WR = f"({NU}/({NU}+{NR}))", f"({NR}/({NU}+{NR}))"
 r = 2
 for lab, vals, fmt in rows:
     rs.cell(row=r, column=1, value=lab)
     if vals == "MARGEM":
         for j in range(3):
             colL = "BCD"[j]
-            f = f'=IFERROR(1.96*SQRT({colL}{r-1}*(1-{colL}{r-1})/{colL}{r-2}),"")'
+            f = f'=IFERROR(1.96*SQRT({colL}{r-1}*(1-{colL}{r-1})/{colL}{r-2}*(1-{colL}{r-2}/{NU if j == 1 else NR})),"")'
+            if j == 0:   # total ponderado: variância estratificada
+                f = (f'=IFERROR(1.96*SQRT({WU}^2*C{r-1}*(1-C{r-1})/C{r-2}*(1-C{r-2}/{NU})'
+                     f'+{WR}^2*D{r-1}*(1-D{r-1})/D{r-2}*(1-D{r-2}/{NR})),"")')
             cell = rs.cell(row=r, column=2 + j, value=f)
             cell.fill = CALC; cell.border = BOX; cell.number_format = "0.0%"
     else:
+        if fmt == "pct":   # Geral = média ponderada dos estratos
+            vals = [f'=IFERROR({WU}*C{r}+{WR}*D{r},"")'] + list(vals[1:])
         for j, v in enumerate(vals):
             if v == "":
                 continue

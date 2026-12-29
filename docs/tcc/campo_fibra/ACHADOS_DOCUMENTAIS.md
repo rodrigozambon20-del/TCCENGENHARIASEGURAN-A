@@ -140,3 +140,11 @@ Rede nesses postes: 647 só primária, 476 só secundária, 377 ambas; primária
 11,9 kV (989 postes) e 11,4 kV (35); secundária predominante 220 V (também
 230, 254 e 380 V). "Sem contrato" = presença de um dos dois ocupantes sem
 contrato com a distribuidora.
+
+## Sorteio da amostra (29/12/2026)
+
+`gerar_sorteio_postes.py` sobre o cadastro: estrato urbano = 8 núcleos
+compactos (539 postes), rural = 961 postes; 50 + 50 sorteados (semente
+20270105) e 10 reservas por estrato. Margem IC 95%: ±13,2 (U), ±13,5 (R),
+±9,9 no total ponderado. A lista com coordenadas (Sorteio_100_Postes.xlsx)
+fica fora do repositório.

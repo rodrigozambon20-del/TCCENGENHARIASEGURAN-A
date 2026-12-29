@@ -516,8 +516,8 @@ tabela(doc, "Quadro", "Etapas do estudo",
          "anonimizados", "out.–dez. 2026"],
         ["2. Estudo de caso", "Reconstrução e análise do cruzamento irregular sob a MT "
          "(2025)", "Registros do religador, relatório técnico, fotografias", "dez. 2026"],
-        ["3. Levantamento de campo", "100 postes (50 urbanos, 50 rurais): medições, "
-         "contagens e condições", "Fichas F1, F2 e F5; planilha; " + P + ": instrumento]",
+        ["3. Levantamento de campo", "100 postes sorteados do cadastro (50 urbanos, 50 "
+         "rurais): medições, contagens e condições", "Fichas F1, F2 e F5; planilha; " + P + ": instrumento]",
          "piloto até 02/01/2027; campo 05–16/01/2027"],
         ["4. Equipes e entrevistas", "Observação de equipes de telecomunicações; conversa "
          "com eletricistas", "Fichas F3 e F4", "jan. 2027"]],
@@ -554,12 +554,19 @@ body(doc, "O caso foi reconstruído a partir dos registros do sistema de supervi
 
 h2(doc, "3.4 Etapa 3: levantamento de campo, passo a passo")
 body(doc, "**Amostra.** A base de amostragem foi o cadastro dos 1.500 postes ocupados "
-     "(seção 3.1). Foram levantados 100 postes com cabos de telecomunicações, 50 em "
-     "área urbana e 50 em área rural, em dois a três trechos por estrato. Em cada trecho "
-     "sorteou-se o primeiro poste e seguiu-se um a cada k postes (amostragem sistemática), "
-     "sem escolher os postes em pior estado. Com 100 postes, uma proporção é estimada com "
-     "margem de cerca de ±10 pontos percentuais (IC 95%) no total e de ±14 pontos em cada "
-     "estrato. " + P + ": trechos efetivamente percorridos e valor de k em cada um.]")
+     "(seção 3.1), dividido em dois estratos. Como o cadastro não traz o perímetro urbano, "
+     "o estrato urbano foi definido pela densidade: postes com pelo menos 12 postes "
+     "ocupados num raio de 200 m, ligados entre si a menos de 150 m, em núcleos de pelo "
+     "menos 20 postes. Resultaram 8 núcleos urbanos, com 539 postes, e um estrato rural "
+     "com os 961 postes restantes, dispostos ao longo das estradas. Em cada estrato "
+     "sortearam-se 50 postes por amostragem aleatória simples, com semente fixa, e 10 "
+     "reservas, usadas apenas quando o poste sorteado não existia, não tinha cabo de "
+     "telecomunicações ou estava inacessível. A amostra reproduz a distribuição do cadastro "
+     "por número de empresas no poste. Com 50 postes por estrato e correção para população "
+     "finita, uma proporção é estimada com margem de cerca de ±13 pontos percentuais (IC "
+     "95%) em cada estrato e de ±10 pontos no total, calculado com a ponderação de cada "
+     "estrato pelo seu peso no cadastro (36% urbano e 64% rural). " + P + ": número de "
+     "reservas usadas e motivos.]")
 body(doc, "**Instrumento.** " + P + ": tipo, modelo e precisão do instrumento de medição de "
      "altura (medidor ultrassônico de altura de cabos ou trena a laser com método do "
      "ângulo).] Todas as medições foram feitas a partir do solo, sem subir em poste, "
@@ -602,8 +609,8 @@ body(doc, "Os dados foram lançados em planilha que compara cada medição com o
      "do Quadro " + str(Q_REQ) + ", calcula as proporções de não "
      "conformidade com intervalo de confiança de 95%, por estrato, e classifica o risco de "
      "cada poste pela matriz do PGR. As respostas das entrevistas foram agrupadas por tema. "
-     "A diferença entre estratos urbano e rural foi avaliada pela sobreposição dos "
-     "intervalos de confiança. " + P + ": se for usado teste estatístico (ex.: qui-quadrado), "
+     "Os resultados totais são médias ponderadas dos estratos. A diferença entre os "
+     "estratos urbano e rural foi avaliada pela sobreposição dos intervalos de confiança. " + P + ": se for usado teste estatístico (ex.: qui-quadrado), "
      "descrevê-lo aqui.]")
 
 h2(doc, "3.7 Aspectos éticos")
@@ -770,7 +777,9 @@ tabela(doc, "Quadro", "Proposta de inclusão no inventário de riscos do PGR",
 h2(doc, "4.4 LIMITAÇÕES")
 body(doc, "O estudo cobre uma única distribuidora e uma amostra de 100 postes, o que "
      "permite estimar proporções com margem de cerca de dez pontos percentuais, mas não "
-     "detectar irregularidades raras. As medições feitas do solo têm a imprecisão do "
+     "detectar irregularidades raras. O estrato urbano foi definido pela densidade de "
+     "postes ocupados, e não pelo perímetro urbano oficial, e o cadastro tinha 405 registros "
+     "em conferência. As medições feitas do solo têm a imprecisão do "
      "instrumento " + P + ": precisão] e foram feitas fora da condição de flecha máxima. A "
      "observação de equipes dependeu de encontrá-las em serviço. Os dados de acidentes da "
      "ANEEL não distinguem os acidentes causados por cabos de telecomunicações fora da "

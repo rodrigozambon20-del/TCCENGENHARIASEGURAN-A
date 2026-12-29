@@ -19,7 +19,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-OUT = "Roteiro_Campo_Fibra.docx"
+import os
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Roteiro_Campo_Fibra.docx")
 NAVY = RGBColor(0x16, 0x23, 0x3F)
 
 doc = Document()
@@ -152,12 +153,12 @@ p("Monografia — Especialização em Engenharia de Segurança do Trabalho "
 doc.add_heading("Como usar este roteiro", level=2)
 bullets([
     "Leia as seções 1 a 3 antes do campo. **Imprima as fichas** (seção 4): a "
-    "**F1** uma por trecho percorrido, a **F2** uma por poste (ou use a "
+    "**F1** uma por dia de campo, a **F2** uma por poste (ou use a "
     "planilha direto no celular), a **F3** sempre que encontrar uma equipe "
     "trabalhando no poste, a **F4** uma por eletricista entrevistado, a **F5** "
     "acompanha todo o estudo.",
-    "**Códigos:** postes por estrato + trecho + número (U1-007 = urbano, "
-    "trecho 1, poste 7; R2-013 = rural); eletricistas por E1, E2…; ocupantes "
+    "**Códigos:** os do sorteio (U-01 a U-50 urbanos, R-01 a R-50 rurais; "
+    "reservas UR-01…, RR-01…); eletricistas por E1, E2…; ocupantes "
     "por letra (Ocupante A, B…) no TCC. Nomes, números operativos e "
     "coordenadas ficam só nos seus dados.",
     "Lance os dados em **Planilha_Dados_Fibra.xlsx** (mesma pasta): ela "
@@ -206,10 +207,10 @@ table(["#", "Tarefa", "Quando", "Feito"],
              "notificações de irregularidade, registros de ocorrências "
              "envolvendo cabos de telecom", "antes da 1ª saída", "☐"],
        ["3", "Conseguir o instrumento de medição de altura (ver 1.1)", "antes da 1ª saída", "☐"],
-       ["4", "Escolher 2 a 3 trechos por estrato (urbano e rural) e sortear o 1º poste de cada um (ver 1.2)", "antes da 1ª saída", "☐"],
+       ["4", "Imprimir/baixar no celular a lista do sorteio (Sorteio_100_Postes.xlsx) e o mapa (ver 1.2)", "antes da 1ª saída", "☐"],
        ["5", "Imprimir fichas; colete refletivo, prancheta, trena comum "
              "(para distâncias no chão), celular carregado com GPS", "véspera", "☐"],
-       ["6", "Piloto: 5 postes de um trecho urbano de Promissão, marcando o tempo de cada ficha", "até 02/01/2027", "☐"],
+       ["6", "Piloto: 5 postes FORA da lista sorteada (ex.: reservas não usadas ou postes vizinhos), marcando o tempo de cada ficha", "até 02/01/2027", "☐"],
        ["7", "Agendar 4 a 6 entrevistas com eletricistas (F4)", "janeiro", "☐"]],
       [0.8, 11.6, 3.4, 1.4])
 
@@ -236,12 +237,15 @@ p("**Onde medir:** a altura que conta é a do **ponto mais baixo do cabo**, "
 
 doc.add_heading("1.2  Amostra", level=2)
 bullets([
-    "**100 postes: 50 urbanos e 50 rurais.** Com 100 postes, a proporção geral "
-    "(ex.: % de postes irregulares) sai com margem de cerca de ±10 pontos "
-    "percentuais (IC 95%); cada estrato de 50, com cerca de ±14 pontos.",
-    "Em cada estrato, **2 a 3 trechos**, com **amostragem sistemática**: "
-    "sorteie o primeiro poste e siga um a cada k postes (k = total de postes "
-    "do trecho ÷ fichas previstas no trecho). Nada de escolher “os piores”.",
+    "**100 postes já sorteados do cadastro de 1.500 postes ocupados** "
+    "(arquivo Sorteio_100_Postes.xlsx, com link do mapa de cada poste): 50 no "
+    "estrato urbano (539 postes em 8 núcleos compactos) e 50 no rural (961 postes "
+    "ao longo das estradas). Margem (IC 95%): cerca de ±13 pontos em cada "
+    "estrato e ±10 no total ponderado.",
+    "Siga a **ordem da rota** da lista. **Não troque poste por outro “mais "
+    "interessante”.** Só substitua se o poste não existir, não tiver cabo de "
+    "telecom, estiver inacessível ou inseguro: anote o motivo e use a próxima "
+    "reserva do mesmo estrato, na ordem.",
     "O piloto de 5 postes mostra o tempo por ficha e define quantos dias de "
     "campo cada estrato precisa.",
 ])
@@ -295,7 +299,7 @@ page_break()
 # ============================================================ 2 PROTOCOLO ===
 doc.add_heading("2  Protocolo por poste (passo a passo)", level=1)
 for s in [
-    "Dê o código (U1-007…), anote data/hora e o ponto de GPS do celular; "
+    "Use o código do sorteio (U-01…), anote data/hora e o ponto de GPS do celular; "
     "anote o número operativo e a detentora (plaqueta do poste).",
     "Identifique o **poste** (material, equipamento: transformador, chave, "
     "religador, para-raios; esquina/derivação) e a **rede** (MT 11,9 kV nua "
@@ -335,18 +339,18 @@ page_break()
 
 # ============================================================== FICHAS =====
 doc.add_heading("Fichas de campo", level=1)
-doc.add_heading("F1 — Identificação do trecho", level=2)
+doc.add_heading("F1 — Identificação do dia de campo", level=2)
 field_lines(["Trecho (código T1, T2…)", "Data / horário de início e fim",
              "Tipo (centro, residencial, travessia, rural/estrada)",
              "Temperatura do ar e tempo (sol, nublado, vento)",
              "Instrumento de altura: tipo, modelo, precisão",
              "Postes levantados (do código … ao código …)",
-             "Observações gerais do trecho"])
+             "Observações gerais do dia"])
 
 page_break()
 doc.add_heading("F2 — Poste (uma por poste; mesmos campos da planilha)", level=2)
 field_lines(["Código / data e hora / GPS anotado?",
-             "Estrato (urbano/rural) e trecho",
+             "Estrato (urbano/rural) e núcleo",
              "Nº operativo / detentora (CPFL, CERPRO, outra)",
              "Material (concreto DT / circular / madeira)",
              "Equipamento (nenhum / trafo / chave / religador / para-raios)",
