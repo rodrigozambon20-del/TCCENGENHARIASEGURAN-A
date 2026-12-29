@@ -7,8 +7,11 @@ município, as ocupantes, a unidade industrial nem pessoas.
 
 ## 1. Base normativa que a organização de fato aplica
 
-Não há norma técnica própria de compartilhamento. O **contrato-modelo de
-compartilhamento (2021)** é o documento que define as regras:
+Há **norma técnica própria de compartilhamento** (código interno; não citar no
+TCC): até **5 pontos de fixação** na faixa de compartilhamento, sujeitos à
+viabilidade técnica; ocupação só com projeto aprovado e contrato. Preço por
+ponto calculado para nov/2026 (IGP-M desde 22/11/2022) — dado comercial, fora
+do TCC. O **contrato-modelo de compartilhamento (2021)** define as demais regras:
 
 - cita a Res. Conjunta ANEEL/Anatel/ANP nº 001/1999 e nº 002/2002, a Res.
   Conjunta nº 004/2014, a **ABNT NBR 15214** e "Diretrizes Contratuais de
@@ -118,3 +121,22 @@ Tratar como oportunidade de melhoria, sem identificar a organização.
 - [ ] Decidir quais fotos do caso entram no TCC e no pôster (ocultar logotipos,
       placas, rostos e a identificação da unidade industrial).
 - [ ] Autorização formal da diretoria para uso dos documentos (anonimizados).
+
+## Cadastro de postes ocupados (dez/2026)
+
+Fonte: planilha "Postes – tensão e ocupação" (croquis + sistema geográfico;
+405 dos 1.500 registros em conferência). Nomes de empresas não entram no TCC.
+
+| Empresas no poste | Postes | % | Com ocupante sem contrato | % do grupo |
+|---|---|---|---|---|
+| 1 | 1.094 | 72,9 | 4 | 0,4 |
+| 2 | 277 | 18,5 | 25 | 9,0 |
+| 3 | 90 | 6,0 | 12 | 13,3 |
+| 4 | 30 | 2,0 | 9 | 30,0 |
+| 5 | 9 | 0,6 | 1 | 11,1 |
+| **Total** | **1.500** | 100 | **51** | **3,4** |
+
+Rede nesses postes: 647 só primária, 476 só secundária, 377 ambas; primária
+11,9 kV (989 postes) e 11,4 kV (35); secundária predominante 220 V (também
+230, 254 e 380 V). "Sem contrato" = presença de um dos dois ocupantes sem
+contrato com a distribuidora.

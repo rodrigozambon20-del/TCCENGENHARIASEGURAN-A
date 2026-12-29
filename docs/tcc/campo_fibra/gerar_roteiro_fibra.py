@@ -264,7 +264,7 @@ table(["Norma", "O que exige", "Onde entra no estudo"],
 p("**Ocupação do poste — regulação e normas técnicas** (as NRs não fixam altura de "
   "cabo nem afastamento entre redes; isso vem daqui):", size=9.5)
 table(["Fonte", "Situação", "Uso no estudo"],
-      [["Contrato-modelo de compartilhamento da CERPRO (2021)", "Não há norma própria: o contrato exige a NBR 15214, "
+      [["Norma técnica de compartilhamento e contrato-modelo da CERPRO (2021)", "Norma própria: até 5 pontos na faixa, só com projeto e contrato; o contrato exige a NBR 15214, "
         "plaqueta de identificação, adequação em 30 dias e em 24 h quando houver risco ao sistema",
         "Critérios de conformidade e prazos para a discussão"],
        ["ABNT NBR 15214", "Telecom–MT 1,5 m; telecom–BT 0,6 m; altura ao solo (flecha máx. 50 °C): ruas 5,0 m, "

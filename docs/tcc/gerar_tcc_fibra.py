@@ -125,7 +125,9 @@ body(doc, "A expansão das redes de fibra óptica multiplicou os cabos de teleco
      "um cabo com cordoalha de aço lançado sob a rede de média tensão provocou cinco "
      "curtos-circuitos em 40 dias, com correntes de falta para a terra de 150 a 199 A e "
      "risco de choque para a população junto a um ponto de ônibus; o inventário de riscos da distribuidora classificava o "
-     "choque elétrico como trivial. No levantamento de campo, [PREENCHER: principais "
+     "choque elétrico como trivial. O cadastro da distribuidora registra 1.500 postes "
+     "ocupados, 27,1% deles com duas ou mais empresas; a ocupação sem contrato aparece em "
+     "3,4% dos postes, concentrada nos mais congestionados. No levantamento de campo, [PREENCHER: principais "
      "resultados — % de postes com ao menos uma não conformidade (IC 95%), % com cabo "
      "abaixo da altura mínima, % com telecom a menos de 1,5 m da média tensão, diferença "
      "entre urbano e rural]. Conclui-se que [PREENCHER: conclusão principal após o campo] "
@@ -147,7 +149,9 @@ body(doc, "The expansion of fiber-optic networks has multiplied the telecommunic
      "utility's own occupational risk matrix. In the case study, a cable with a steel "
      "messenger strung under the medium-voltage line caused five short circuits in 40 days, "
      "with earth-fault currents of 150 to 199 A and a shock hazard to the public at a bus stop, "
-     "while the utility's risk inventory rated electric shock as trivial. In the field "
+     "while the utility's risk inventory rated electric shock as trivial. The utility's "
+     "records list 1,500 occupied poles, 27.1% with two or more operators; unauthorized "
+     "attachments appear on 3.4% of them, concentrated on the most congested poles. In the field "
      "survey, [PREENCHER: main results]. It is concluded that [PREENCHER: main conclusion], "
      "and control measures and a revision of the risk inventory are proposed.",
      indent=False)
@@ -278,7 +282,8 @@ body(doc, "A rede aérea de distribuição usa o mesmo poste para três sistemas
      "Abaixo da BT fica a faixa reservada às telecomunicações, onde cada ocupante fixa o seu "
      "cabo ou a sua cordoalha em um ponto de fixação (ANEEL; Anatel, 2014).")
 body(doc, "A regulação limita a um ponto de fixação por prestadora em cada poste e exige "
-     "que os pontos sejam identificados (ANEEL; Anatel, 2014). A ocupação só é regular "
+     "que os pontos sejam identificados (ANEEL; Anatel, 2014, arts. 2º e 8º); o ponto de "
+     "fixação é também a unidade de cobrança do compartilhamento (ANEEL, 2022, art. 3º). A ocupação só é regular "
      "quando consta de projeto técnico aprovado pela distribuidora; a ocupação fora do "
      "projeto é chamada **à revelia**, mesmo que o ocupante tenha contrato, e a ocupação "
      "sem contrato é chamada **clandestina** (ANEEL, 2017). A distinção é importante para "
@@ -311,12 +316,19 @@ body(doc, "O compartilhamento entre distribuidoras e prestadoras de telecomunica
 body(doc, "A Lei nº 15.570, de 4 de dezembro de 2026, publicada em 7 de dezembro e com "
      "vigência 180 dias depois, em junho de 2027, tornou a ocupação de postes sem contrato "
      "infração grave da Lei Geral de Telecomunicações (art. 180-A), deu prazo de até cinco "
-     "anos, prorrogável uma vez, para a regularização das ocupações clandestinas e mandou a ANEEL e a Anatel fixarem a "
-     "metodologia do preço máximo do ponto (Brasil, 2026a). A lei reforça os instrumentos "
+     "anos, prorrogável uma vez, para a regularização das ocupações clandestinas, fixou "
+     "um teto transitório de preço por ponto para os contratos celebrados, prorrogados ou "
+     "renovados a partir da vigência, com limite rural igual à metade do urbano, e mandou "
+     "a ANEEL e a Anatel fixarem a metodologia do preço máximo do ponto (Brasil, 2026a, "
+     "art. 10, §§ 5º a 7º, e art. 17). A lei reforça os instrumentos "
      "contra a ocupação clandestina, mas não altera as distâncias de segurança, que "
      "continuam nas normas técnicas.")
-body(doc, "No nível contratual, a distribuidora estudada não tem norma técnica própria. O "
-     "seu contrato-modelo de compartilhamento, de 2021, exige a ABNT NBR 15214, a plaqueta "
+body(doc, "No nível da empresa, a distribuidora estudada tem norma técnica própria de "
+     "compartilhamento, que prevê até cinco pontos de fixação na faixa reservada às "
+     "telecomunicações, sujeitos à viabilidade técnica de cada poste, e condiciona a "
+     "ocupação a projeto aprovado e contrato. Contar as empresas presentes no poste não "
+     "basta, portanto, para saber se a ocupação é regular. O contrato-modelo de "
+     "compartilhamento, de 2021, exige a ABNT NBR 15214, a plaqueta "
      "de identificação do ocupante, a adequação das não conformidades em 30 dias, ou em "
      "24 horas quando houver risco ao sistema, e atribui ao ocupante o cumprimento da NR-10 "
      "pelas suas equipes; a distribuidora pode embargar o serviço de equipe sem "
@@ -513,16 +525,21 @@ tabela(doc, "Quadro", "Etapas do estudo",
 
 h2(doc, "3.1 Local do estudo")
 body(doc, "A distribuidora estudada atende áreas urbanas e rurais com rede aérea de média "
-     "tensão de 11,9 kV, em condutores nus na maior parte da rede, e rede de baixa tensão. "
-     "Em 2021–2022 ela mantinha contratos de compartilhamento com seis ocupantes, somando "
-     "371 pontos de fixação contratados, distribuídos em três áreas urbanas, um acesso "
-     "industrial em área rural e condomínios. " + P + ": confirmar o número atual de "
-     "ocupantes e de pontos contratados.] A distribuidora não é identificada, conforme "
+     "tensão, em condutores nus na maior parte da rede, e rede de baixa tensão. Segundo o "
+     "cadastro georreferenciado da distribuidora, atualizado em dezembro de 2026, 1.500 "
+     "postes têm ao menos um ocupante de telecomunicações: 647 sustentam só a rede "
+     "primária, 476 só a secundária e 377 as duas. Nesses postes, a rede primária opera "
+     "em 11,9 kV (989 postes) ou 11,4 kV (35 postes), tensões que estão na mesma faixa da "
+     "NR-10, de 10 a 15 kV; a secundária opera predominantemente em 220 V, com trechos em "
+     "230, 254 e 380 V. A estimativa foi feita a partir dos croquis de projeto e do "
+     "sistema de informações geográficas da distribuidora, e 405 dos 1.500 registros "
+     "ainda dependiam de conferência. A distribuidora não é identificada, conforme "
      "orientação do curso.")
 
 h2(doc, "3.2 Etapa 1: análise documental")
 body(doc, "Foram analisados o contrato-modelo de compartilhamento (2021), os memoriais "
-     "descritivos dos projetos de ocupação aprovados, o PGR 2026–2027 e os registros do "
+     "descritivos dos projetos de ocupação aprovados, a norma técnica de compartilhamento da "
+     "distribuidora, o cadastro georreferenciado dos postes ocupados, o PGR 2026–2027 e os registros do "
      "caso de 2025. Os documentos forneceram os critérios de conformidade (seção 2.3), a "
      "matriz de risco e as informações do estudo de caso. Documentos com dados pessoais de terceiros "
      "não foram usados.")
@@ -536,7 +553,8 @@ body(doc, "O caso foi reconstruído a partir dos registros do sistema de supervi
      "o risco foi classificado para cada grupo exposto com a matriz do PGR.")
 
 h2(doc, "3.4 Etapa 3: levantamento de campo, passo a passo")
-body(doc, "**Amostra.** Foram levantados 100 postes com cabos de telecomunicações, 50 em "
+body(doc, "**Amostra.** A base de amostragem foi o cadastro dos 1.500 postes ocupados "
+     "(seção 3.1). Foram levantados 100 postes com cabos de telecomunicações, 50 em "
      "área urbana e 50 em área rural, em dois a três trechos por estrato. Em cada trecho "
      "sorteou-se o primeiro poste e seguiu-se um a cada k postes (amostragem sistemática), "
      "sem escolher os postes em pior estado. Com 100 postes, uma proporção é estimada com "
@@ -601,7 +619,33 @@ doc.add_page_break()
 escrever_secao_caso(doc)
 
 h2(doc, "4.2 LEVANTAMENTO DE CAMPO")
-h3(doc, "4.2.1 Caracterização da amostra")
+h3(doc, "4.2.1 Ocupação da rede segundo o cadastro da distribuidora")
+body(doc, "Antes do campo, o cadastro georreferenciado permite dimensionar a ocupação de "
+     "toda a rede. A Tabela " + str(prox("Tabela")) + " distribui os 1.500 postes ocupados "
+     "pelo número de empresas de telecomunicações presentes e indica quantos têm pelo menos "
+     "um ocupante sem contrato com a distribuidora, isto é, uma ocupação clandestina na "
+     "definição da ANEEL (2017).")
+tabela(doc, "Tabela", "Postes ocupados por número de empresas de telecomunicações e presença de "
+       "ocupante sem contrato",
+       ["Empresas no poste", "Postes", "% dos postes", "Com ocupante sem contrato",
+        "% do grupo"],
+       [["1", "1.094", "72,9", "4", "0,4"], ["2", "277", "18,5", "25", "9,0"],
+        ["3", "90", "6,0", "12", "13,3"], ["4", "30", "2,0", "9", "30,0"],
+        ["5", "9", "0,6", "1", "11,1"],
+        ["**Total**", "**1.500**", "**100,0**", "**51**", "**3,4**"]],
+       "Elaborado pelo autor com dados do cadastro georreferenciado da distribuidora "
+       "(dez. 2026); 405 registros em conferência.", widths=[3.4, 2.4, 2.6, 4.2, 2.6])
+body(doc, "Pouco mais de um quarto dos postes ocupados (406, ou 27,1%) tem duas ou mais "
+     "empresas, e 9 já têm cinco, o limite de pontos previsto na norma da distribuidora. "
+     "A ocupação sem contrato está presente em 51 postes (3,4%), mas não se distribui ao "
+     "acaso: é rara nos postes com uma única empresa (0,4%) e cresce nos postes "
+     "compartilhados, chegando a 30% dos que têm quatro empresas. Em outras palavras, 47 "
+     "dos 51 postes com ocupante clandestino são postes já congestionados, justamente "
+     "aqueles em que o eletricista encontra mais dificuldade para subir e se posicionar "
+     "(seção 2.5) e em que um cabo a mais tende a sair da faixa reservada. Esse padrão "
+     "reforça a escolha de medir, no campo, o afastamento e a ocupação poste a poste.")
+
+h3(doc, "4.2.2 Caracterização da amostra")
 body(doc, "A Tabela " + str(prox("Tabela")) + " caracteriza os postes levantados. "
      + P + ": comentar o perfil da amostra — tipo de rede, postes com equipamento, número "
      "médio de cabos por poste e diferença entre urbano e rural.]")
@@ -615,7 +659,7 @@ tabela(doc, "Tabela", "Caracterização dos postes levantados",
         ["Postes com mais de um ponto do mesmo ocupante", V, V, V]],
        "Dados da pesquisa (" + ANO + ").", widths=[7.0, 3.0, 3.0, 3.0])
 
-h3(doc, "4.2.2 Não conformidades encontradas")
+h3(doc, "4.2.3 Não conformidades encontradas")
 body(doc, "A Tabela " + str(prox("Tabela")) + " apresenta a frequência de cada não "
      "conformidade. " + P + ": descrever as não conformidades mais frequentes e comparar "
      "urbano e rural, citando os intervalos de confiança.]")
@@ -638,7 +682,7 @@ figura(doc, "Exemplos de não conformidades encontradas no levantamento",
        "poste congestionado, cabo baixo sobre a via, sobra presa ao poste, telecom próximo "
        "da MT", "Arquivo do autor (" + ANO + ").")
 
-h3(doc, "4.2.3 Afastamento da rede elétrica e altura dos cabos")
+h3(doc, "4.2.4 Afastamento da rede elétrica e altura dos cabos")
 body(doc, P + ": apresentar a distribuição do afastamento telecom–MT (mínimo, mediana, "
      "máximo) e quantos postes ficaram abaixo de 1,5 m e de 1,38 m; o mesmo para a altura "
      "no vão. Discutir: cada poste com telecom a menos de 1,38 m da MT significa que o "
@@ -646,19 +690,19 @@ body(doc, P + ": apresentar a distribuição do afastamento telecom–MT (mínim
      "2.4); cada vão abaixo da altura mínima é exposição direta de motociclistas e "
      "veículos altos (seção 2.6).]")
 
-h3(doc, "4.2.4 Condições de trabalho das equipes de telecomunicações")
+h3(doc, "4.2.5 Condições de trabalho das equipes de telecomunicações")
 body(doc, P + ": resultado da lista de verificação (Apêndice B) para as equipes "
      "observadas — quantas sem sinalização, com escada apoiada nos cabos, sem cinturão, sem "
      "ajudante, perto da rede. Se poucas equipes forem encontradas, dizer isso e tratar os "
      "resultados como qualitativos.]")
 
-h3(doc, "4.2.5 Percepção dos eletricistas")
+h3(doc, "4.2.6 Percepção dos eletricistas")
 body(doc, P + ": síntese das entrevistas por tema — dificuldade de subida e ancoragem, "
      "situações de risco vividas, cabos energizados encontrados, tempo adicional em postes "
      "congestionados, sugestões. Usar trechos curtos entre aspas, identificados apenas por "
      "E1, E2...; relacionar o tempo adicional e as emergências repetidas com a seção 2.9.]")
 
-h3(doc, "4.2.6 Classificação dos riscos")
+h3(doc, "4.2.7 Classificação dos riscos")
 body(doc, "A Tabela " + str(prox("Tabela")) + " distribui os postes pela classe de risco da "
      "matriz do PGR, considerando o perigo principal de cada poste. " + P + ": comentar.]")
 tabela(doc, "Tabela", "Postes por classe de risco (matriz do PGR da distribuidora)",
@@ -667,7 +711,7 @@ tabela(doc, "Tabela", "Postes por classe de risco (matriz do PGR da distribuidor
         ["Substancial", V, V, V], ["Intolerável", V, V, V]],
        "Dados da pesquisa (" + ANO + ").", widths=[5.0, 3.0, 3.0, 3.0])
 
-h3(doc, "4.2.7 Discussão")
+h3(doc, "4.2.8 Discussão")
 body(doc, "O levantamento verifica se as condições que permitiram o caso da seção 4.1 "
      "estão presentes no restante da rede. " + P + ": discutir os resultados à luz de: "
      "(a) a regra de um ponto por ocupante e da identificação (ANEEL; Anatel, 2014); "
